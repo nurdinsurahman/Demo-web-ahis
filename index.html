@@ -201,10 +201,10 @@
                                 <span>Program</span>
                                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
                                 <div class="hidden group-hover:block absolute top-full left-0 w-56 bg-white rounded-xl shadow-card border border-slate-100 py-2 text-slate-700">
-                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Tahfidz Al-Qur'an</a>
-                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Young Researcher</a>
-                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Overseas Edutrip</a>
-                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Islamic Leadership</a>
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Update Prestasi Murid</a>
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">AHIS Pathway</a>
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">E-Pro</a>
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Islamic Leadership & Character</a>
                                 </div>
                             </div>
                             <a href="#" onclick="event.preventDefault(); openModal('modal-ppdb')" class="hover:text-navy-800 transition-colors">PPDB/SPMB</a>
@@ -325,64 +325,81 @@
                 </div>
             </section>
 
-            <!-- BAR PROGRAM UNGGULAN -->
+            <!-- BAR PROGRAM UNGGULAN (SESUAI GAMBAR REFERENSI) -->
             <section id="program-unggulan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16 relative z-20">
                 <div class="bg-white rounded-2xl sm:rounded-3xl shadow-card border border-slate-100 p-4 sm:p-6">
-                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-2">
-                        <button onclick="showProgramDetail('Program Tahfidz Al-Qur\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad dan metode talaqqi harian.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-3 sm:gap-2">
+                        <!-- 1. Update Prestasi Murid + Badge Merah 20 -->
+                        <button onclick="showProgramDetail('Update Prestasi Murid', '20 pencapaian terbaru murid SMP-SMA Islam Al-Hidayah di ajang kompetisi akademik, sains, tahfidz, dan kepemimpinan.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="relative w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                                <span class="absolute -top-1.5 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white shadow-sm">20</span>
                             </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Program Tahfidz Al-Qur'an</span>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">Update Prestasi Murid</span>
                         </button>
 
-                        <button onclick="showProgramDetail('Young Researcher', 'Pembinaan riset ilmiah sejak dini untuk mempersiapkan siswa berkompetisi di ajang OPSI, MYRES, dan olimpiade sains internasional.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                        <!-- 2. AHIS Pathway -->
+                        <button onclick="showProgramDetail('AHIS Pathway', 'Jalur pengembangan akademik dan pembinaan terarah sesuai potensi, minat, serta rencana studi lanjut murid.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="users" class="w-5 h-5"></i>
                             </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Young Researcher</span>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">AHIS Pathway</span>
                         </button>
 
-                        <button onclick="showProgramDetail('Overseas Edutrip', 'Program pertukaran pelajar dan kunjungan edukasi ke universitas & institusi Islam terkemuka di Malaysia, Singapura, Turki, dan Jepang.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                        <!-- 3. E-Pro (English Proficiency Program) -->
+                        <button onclick="showProgramDetail('E-Pro (English Proficiency Program)', 'Program peningkatan kemahiran bahasa Inggris aktif, akademik, dan komunikasi global bagi murid AHIS.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="laptop" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">E-Pro (English Proficiency Program)</span>
+                        </button>
+
+                        <!-- 4. Integrated Career Development -->
+                        <button onclick="showProgramDetail('Integrated Career Development', 'Pengenalan wawasan profesi, eksplorasi keterampilan masa depan, dan pembekalan karier terintegrasi.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="sprout" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">Integrated Career Development</span>
+                        </button>
+
+                        <!-- 5. Overseas and Regional University -->
+                        <button onclick="showProgramDetail('Overseas and Regional University', 'Pendampingan dan akses informasi studi lanjut ke perguruan tinggi regional maupun luar negeri.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
                                 <i data-lucide="plane" class="w-5 h-5"></i>
                             </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Overseas Edutrip</span>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">Overseas and Regional University</span>
                         </button>
 
-                        <button onclick="showProgramDetail('Islamic Leadership', 'Latihan kepemimpinan berkarakter Islami melalui organisasi siswa, mukhayyam, dan manajemen proyek sosial kemasyarakatan.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                                <i data-lucide="users-round" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Islamic Leadership</span>
-                        </button>
-
-                        <button onclick="showProgramDetail('Champions Mentorship (CMP)', 'Pendampingan intensif minat, bakat, serta persiapan olimpiade akademik dan non-akademik tingkat nasional maupun global.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Champions Mentorship (CMP)</span>
-                        </button>
-
-                        <button onclick="showProgramDetail('Nasional & Internasional', 'Integrasi Kurikulum Merdeka dengan standar kemampuan bahasa Arab & Inggris (TOEFL/IELTS Preparation).')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                                <i data-lucide="globe" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Nasional & Internasional</span>
-                        </button>
-
-                        <button onclick="showProgramDetail('University Gate', 'Klinik konsultasi jurusan, pemetaan SNBP/SNBT, serta jalur masuk perguruan tinggi luar negeri (Timur Tengah, Asia, Eropa).')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                        <!-- 6. Islamic Leadership & Character -->
+                        <button onclick="showProgramDetail('Islamic Leadership & Character', 'Pembentukan jiwa kepemimpinan, adab, akhlak mulia, dan keteladanan Islami dalam keseharian kampus.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
                                 <i data-lucide="landmark" class="w-5 h-5"></i>
                             </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">University Gate</span>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">Islamic Leadership & Character</span>
                         </button>
 
-                        <button onclick="showProgramDetail('Scholarship Mentoring', 'Pendampingan khusus bagi siswa berprestasi dan penghafal Al-Qur\'an untuk meraih beasiswa penuh baik di sekolah maupun universitas.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                                <i data-lucide="award" class="w-5 h-5"></i>
+                        <!-- 7. IT & Digital Literacy -->
+                        <button onclick="showProgramDetail('IT & Digital Literacy', 'Penguasaan literasi digital, teknologi informasi, dan pemanfaatan perangkat digital secara produktif dan etis.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="monitor-play" class="w-5 h-5"></i>
                             </div>
-                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Scholarship Mentoring</span>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">IT & Digital Literacy</span>
+                        </button>
+
+                        <!-- 8. Professional Teacher Quality -->
+                        <button onclick="showProgramDetail('Professional Teacher Quality', 'Didukung tenaga pendidik profesional, berdedikasi, dan berkomitmen membimbing perkembangan murid.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="presentation" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">Professional Teacher Quality</span>
+                        </button>
+
+                        <!-- 9. Comfortable Learning Environment -->
+                        <button onclick="showProgramDetail('Comfortable Learning Environment', 'Lingkungan belajar yang nyaman, kondusif, aman, dan mendukung fokus akademik serta pembinaan karakter.')" class="group flex flex-col items-center text-center p-2.5 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-800 group-hover:text-navy-900 leading-snug">Comfortable Learning Environment</span>
                         </button>
                     </div>
 
@@ -667,13 +684,13 @@
         <div class="bg-white rounded-2xl max-w-lg w-full p-4 shadow-2xl fade-in">
             <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
                 <i data-lucide="search" class="w-5 h-5 text-navy-800"></i>
-                <input type="text" id="public-search-input" oninput="filterPublicShortcuts()" autofocus placeholder="Cari informasi PPDB, Program Tahfidz, Berita..." class="w-full text-sm focus:outline-none">
+                <input type="text" id="public-search-input" oninput="filterPublicShortcuts()" autofocus placeholder="Cari informasi PPDB, Update Prestasi, E-Pro, Berita..." class="w-full text-sm focus:outline-none">
                 <button onclick="closeModal('modal-search-publik')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div id="public-search-results" class="pt-3 text-xs text-slate-500 flex flex-wrap gap-2">
                 <span>Pencarian Populer:</span>
                 <button onclick="closeModal('modal-search-publik'); openModal('modal-ppdb')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">PPDB 2027-2028</button>
-                <button onclick="closeModal('modal-search-publik'); showProgramDetail('Program Tahfidz Al-Qur\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad.')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">Tahfidz Al-Qur'an</button>
+                <button onclick="closeModal('modal-search-publik'); showProgramDetail('Update Prestasi Murid', '20 pencapaian terbaru murid SMP-SMA Islam Al-Hidayah di ajang kompetisi akademik, sains, tahfidz, dan kepemimpinan.')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">Update Prestasi Murid</button>
                 <button onclick="closeModal('modal-search-publik'); window.location.href='#berita-terbaru'" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">Festival Literasi 2026</button>
             </div>
         </div>
@@ -819,7 +836,7 @@
             const container = document.getElementById('public-search-results');
             const items = [
                 { label: 'PPDB 2027-2028', action: "closeModal('modal-search-publik'); openModal('modal-ppdb')" },
-                { label: "Program Tahfidz Al-Qur'an", action: "closeModal('modal-search-publik'); showProgramDetail('Program Tahfidz Al-Qur\\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad.')" },
+                { label: 'Update Prestasi Murid', action: "closeModal('modal-search-publik'); showProgramDetail('Update Prestasi Murid', '20 pencapaian terbaru murid SMP-SMA Islam Al-Hidayah di ajang kompetisi akademik, sains, tahfidz, dan kepemimpinan.')" },
                 { label: 'Festival Literasi 2026', action: "closeModal('modal-search-publik'); window.location.href='#berita-terbaru'" },
                 { label: 'Profil Sekolah AHIS', action: "closeModal('modal-search-publik'); openModal('modal-profil')" }
             ].filter(item => item.label.toLowerCase().includes(q));
