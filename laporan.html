@@ -163,6 +163,14 @@
                     <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
                 </a>
 
+                <a href="sarpras.html" onclick="return handlePlaceholderRoute(event, 'Sarpras', 'sarpras.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="building-2" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Sarpras</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
                 <!-- MENU AKTIF: Laporan -->
                 <a href="laporan.html" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-500/25 text-white font-semibold border border-blue-400/20 shadow-sm transition-all cursor-pointer">
                     <span class="flex items-center gap-3">
@@ -391,16 +399,17 @@
             }
         ];
 
-        function generateRandomLaporanState() {
+        function generateRandomLaporanState(existingFoldersByKey = {}) {
             const state = {};
             LAPORAN_ITEMS.forEach(item => {
                 const base2526 = Math.floor(Math.random() * 50) + 20;
                 const base2627 = base2526 + Math.floor(Math.random() * 20) + 5;
+                const prevFolders = existingFoldersByKey[item.key];
                 state[item.key] = {
                     title: item.title,
                     files2526: base2526,
                     files2627: base2627,
-                    folders: []
+                    folders: Array.isArray(prevFolders) ? prevFolders : []
                 };
             });
             return state;
@@ -410,23 +419,28 @@
         let activeLpKey = 'kegiatan';
 
         function loadLpState() {
+            const fresh = generateRandomLaporanState();
             try {
                 const raw = localStorage.getItem(LP_STORAGE_KEY);
-                if (!raw) return generateRandomLaporanState();
+                if (!raw) return fresh;
                 const parsed = JSON.parse(raw);
-                const fresh = generateRandomLaporanState();
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                    return fresh;
+                }
                 LAPORAN_ITEMS.forEach(item => {
-                    if (parsed[item.key]) {
+                    const savedItem = parsed[item.key];
+                    if (savedItem && typeof savedItem === 'object') {
                         fresh[item.key] = {
                             ...fresh[item.key],
-                            ...parsed[item.key],
-                            folders: Array.isArray(parsed[item.key].folders) ? parsed[item.key].folders : []
+                            files2526: Number.isFinite(Number(savedItem.files2526)) ? Number(savedItem.files2526) : fresh[item.key].files2526,
+                            files2627: Number.isFinite(Number(savedItem.files2627)) ? Number(savedItem.files2627) : fresh[item.key].files2627,
+                            folders: Array.isArray(savedItem.folders) ? savedItem.folders : []
                         };
                     }
                 });
                 return fresh;
             } catch (err) {
-                return generateRandomLaporanState();
+                return fresh;
             }
         }
 
@@ -439,8 +453,11 @@
         }
 
         function resetLaporanDemo() {
-            localStorage.removeItem(LP_STORAGE_KEY);
-            lpState = generateRandomLaporanState();
+            const foldersByKey = {};
+            LAPORAN_ITEMS.forEach(item => {
+                foldersByKey[item.key] = lpState[item.key]?.folders || [];
+            });
+            lpState = generateRandomLaporanState(foldersByKey);
             saveLpState();
             renderLaporanUI();
             showToast('Jumlah file Laporan diperbarui secara acak & disimpan!');
@@ -634,11 +651,12 @@
 
         function showToast(message) {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'bg-navy-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 fade-in pointer-events-auto max-w-sm';
             toast.innerHTML = `
                 <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
-                <span>${message}</span>
+                <span>${escapeHtml(message)}</span>
             `;
             container.appendChild(toast);
             setTimeout(() => {
@@ -648,10 +666,10 @@
             }, 3500);
         }
 
-        window.onload = function() {
+        document.addEventListener('DOMContentLoaded', function() {
             renderLaporanUI();
             lucide.createIcons();
-        };
+        });
     </script>
 </body>
 </html>
