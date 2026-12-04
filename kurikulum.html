@@ -269,8 +269,8 @@
                                 <span>TA 2025/2026</span>
                             </div>
                             <div class="flex items-center gap-2 text-navy-900">
-                                <span class="w-3 h-3 rounded-sm bg-navy-800 inline-block"></span>
-                                <span>TA 2026/2027 (Aktif)</span>
+                                <span class="w-3 h-3 rounded-sm bg-gradient-to-r from-blue-600 via-emerald-500 to-amber-500 inline-block"></span>
+                                <span>TA 2026/2027 (Multi-Warna)</span>
                             </div>
                         </div>
                     </div>
@@ -362,16 +362,16 @@
         const KR_STORAGE_KEY = 'ahis_kurikulum_state_v1';
 
         const KURIKULUM_ITEMS = [
-            { key: 'atp',       title: 'ATP',                  desc: 'Alur Tujuan Pembelajaran per fase dan mata pelajaran', icon: 'git-branch',    badgeBg: 'bg-blue-50 text-navy-800',    pillBg: 'bg-blue-50 text-navy-800' },
-            { key: 'modul',     title: 'Modul Ajar',           desc: 'Perangkat ajar, skenario pembelajaran, dan LKPD',      icon: 'book-open',     badgeBg: 'bg-emerald-50 text-emerald-600', pillBg: 'bg-emerald-50 text-emerald-700' },
-            { key: 'prota',     title: 'Prota dan Prosem',     desc: 'Program Tahunan dan Program Semester akademik',        icon: 'calendar-range',badgeBg: 'bg-amber-50 text-amber-600',    pillBg: 'bg-amber-50 text-amber-700' },
-            { key: 'kaldik',    title: 'Kalender Pendidikan',  desc: 'Agenda pekan efektif, libur sekolah, dan ujian',      icon: 'calendar-days', badgeBg: 'bg-sky-50 text-sky-600',        pillBg: 'bg-sky-50 text-sky-700' },
-            { key: 'materi',    title: 'Materi Pembelajaran',  desc: 'Bahan ajar, slide presentasi, dan referensi guru',    icon: 'layers',        badgeBg: 'bg-indigo-50 text-indigo-600',  pillBg: 'bg-indigo-50 text-indigo-700' },
-            { key: 'tor',       title: 'TOR Akademik',         desc: 'Kerangka acuan kegiatan akademik dan evaluasi',      icon: 'file-check-2',  badgeBg: 'bg-rose-50 text-rose-600',      pillBg: 'bg-rose-50 text-rose-700' },
-            { key: 'banksoal',  title: 'Bank Soal',            desc: 'Kumpulan soal formatif, sumatif, dan asesmen',       icon: 'file-question', badgeBg: 'bg-purple-50 text-purple-600',  pillBg: 'bg-purple-50 text-purple-700' },
-            { key: 'nilai',     title: 'Nilai',                desc: 'Rekapitulasi nilai harian, ujian, dan capaian belajar',icon: 'award',        badgeBg: 'bg-teal-50 text-teal-600',      pillBg: 'bg-teal-50 text-teal-700' },
-            { key: 'rapor',     title: 'Rapor',                desc: 'Dokumen rapor tengah semester dan akhir semester',    icon: 'file-badge-2',  badgeBg: 'bg-orange-50 text-orange-600',  pillBg: 'bg-orange-50 text-orange-700' },
-            { key: 'tahfidz',   title: 'Tahfidz',              desc: 'Setoran hafalan, murojaah, dan evaluasi tahfidz',   icon: 'book-marked',   badgeBg: 'bg-cyan-50 text-cyan-700',      pillBg: 'bg-cyan-50 text-cyan-800' }
+            { key: 'atp',       title: 'ATP',                  desc: 'Alur Tujuan Pembelajaran per fase dan mata pelajaran', icon: 'git-branch',    badgeBg: 'bg-blue-50 text-navy-800',    pillBg: 'bg-blue-50 text-navy-800',       barGrad: 'from-blue-700 to-blue-500' },
+            { key: 'modul',     title: 'Modul Ajar',           desc: 'Perangkat ajar, skenario pembelajaran, dan LKPD',      icon: 'book-open',     badgeBg: 'bg-emerald-50 text-emerald-600', pillBg: 'bg-emerald-50 text-emerald-700', barGrad: 'from-emerald-700 to-emerald-400' },
+            { key: 'prota',     title: 'Prota dan Prosem',     desc: 'Program Tahunan dan Program Semester akademik',        icon: 'calendar-range',badgeBg: 'bg-amber-50 text-amber-600',    pillBg: 'bg-amber-50 text-amber-700',     barGrad: 'from-amber-600 to-gold-400' },
+            { key: 'kaldik',    title: 'Kalender Pendidikan',  desc: 'Agenda pekan efektif, libur sekolah, dan ujian',      icon: 'calendar-days', badgeBg: 'bg-sky-50 text-sky-600',        pillBg: 'bg-sky-50 text-sky-700',         barGrad: 'from-sky-700 to-sky-400' },
+            { key: 'materi',    title: 'Materi Pembelajaran',  desc: 'Bahan ajar, slide presentasi, dan referensi guru',    icon: 'layers',        badgeBg: 'bg-indigo-50 text-indigo-600',  pillBg: 'bg-indigo-50 text-indigo-700',   barGrad: 'from-indigo-700 to-indigo-400' },
+            { key: 'tor',       title: 'TOR Akademik',         desc: 'Kerangka acuan kegiatan akademik dan evaluasi',      icon: 'file-check-2',  badgeBg: 'bg-rose-50 text-rose-600',      pillBg: 'bg-rose-50 text-rose-700',       barGrad: 'from-rose-700 to-rose-400' },
+            { key: 'banksoal',  title: 'Bank Soal',            desc: 'Kumpulan soal formatif, sumatif, dan asesmen',       icon: 'file-question', badgeBg: 'bg-purple-50 text-purple-600',  pillBg: 'bg-purple-50 text-purple-700',   barGrad: 'from-purple-700 to-purple-400' },
+            { key: 'nilai',     title: 'Nilai',                desc: 'Rekapitulasi nilai harian, ujian, dan capaian belajar',icon: 'award',        badgeBg: 'bg-teal-50 text-teal-600',      pillBg: 'bg-teal-50 text-teal-700',       barGrad: 'from-teal-700 to-teal-400' },
+            { key: 'rapor',     title: 'Rapor',                desc: 'Dokumen rapor tengah semester dan akhir semester',    icon: 'file-badge-2',  badgeBg: 'bg-orange-50 text-orange-600',  pillBg: 'bg-orange-50 text-orange-700',   barGrad: 'from-orange-600 to-orange-400' },
+            { key: 'tahfidz',   title: 'Tahfidz',              desc: 'Setoran hafalan, murojaah, dan evaluasi tahfidz',   icon: 'book-marked',   badgeBg: 'bg-cyan-50 text-cyan-700',      pillBg: 'bg-cyan-50 text-cyan-800',       barGrad: 'from-cyan-700 to-cyan-400' }
         ];
 
         function generateRandomKurikulumState() {
@@ -462,7 +462,6 @@
                 const h25 = Math.max(18, Math.round((d.files2526 / maxVal) * 155));
                 const h26 = Math.max(22, Math.round((d.files2627 / maxVal) * 155));
 
-                // Grafik Bar Kelompok per Tahun Ajaran
                 chartBarsEl.innerHTML += `
                     <div class="flex flex-col items-center h-full justify-end">
                         <div class="flex items-end gap-1 h-44 w-full justify-center">
@@ -471,8 +470,8 @@
                                 <div class="w-full bg-slate-400/90 hover:bg-slate-500 rounded-t-sm transition-all duration-500" style="height: ${h25}px;" title="${escapeHtml(item.title)} TA 2025/2026: ${d.files2526} File"></div>
                             </div>
                             <div class="flex flex-col items-center w-3.5 sm:w-4">
-                                <span class="text-[9px] font-extrabold text-navy-900 mb-1">${d.files2627}</span>
-                                <div class="w-full bg-gradient-to-t from-navy-900 to-blue-600 hover:brightness-110 rounded-t-sm transition-all duration-500" style="height: ${h26}px;" title="${escapeHtml(item.title)} TA 2026/2027: ${d.files2627} File"></div>
+                                <span class="text-[9px] font-extrabold text-slate-800 mb-1">${d.files2627}</span>
+                                <div class="w-full bg-gradient-to-t ${item.barGrad} hover:brightness-110 rounded-t-sm shadow-xs transition-all duration-500" style="height: ${h26}px;" title="${escapeHtml(item.title)} TA 2026/2027: ${d.files2627} File"></div>
                             </div>
                         </div>
                     </div>
@@ -482,7 +481,6 @@
                     <div class="text-[10px] font-bold text-slate-700 leading-tight truncate" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
                 `;
 
-                // Kartu Tombol di Bawah Grafik
                 cardsGridEl.innerHTML += `
                     <button onclick="openKurikulumModal('${item.key}')" class="group bg-white rounded-2xl p-5 sm:p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-navy-800 transition-all text-left flex flex-col justify-between cursor-pointer">
                         <div class="flex items-start justify-between gap-3">
