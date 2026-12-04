@@ -84,7 +84,7 @@
             <span class="hidden md:inline text-slate-300">Dashboard Utama SMP-SMA Islam Al-Hidayah</span>
         </div>
         <div class="flex items-center gap-2">
-            <button onclick="refreshDashboardSync()" title="Sinkronkan ulang ringkasan data dari modul admin" class="px-2.5 py-1 rounded-md font-medium bg-white/10 hover:bg-blue-500/80 text-slate-200 hover:text-white flex items-center gap-1 transition-all cursor-pointer">
+            <button onclick="refreshDashboardSync()" title="Sinkronkan ulang ringkasan data dari halaman admin" class="px-2.5 py-1 rounded-md font-medium bg-white/10 hover:bg-blue-500/80 text-slate-200 hover:text-white flex items-center gap-1 transition-all cursor-pointer">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 <span>Sinkron Data</span>
             </button>
@@ -125,7 +125,7 @@
                     <i data-lucide="chevron-right" class="w-4 h-4 text-gold-400 shrink-0"></i>
                 </a>
 
-                <a href="kinerja-kepsek.html" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                <a href="kinerja-kepsek.html" onclick="return handlePlaceholderRoute(event, 'Kinerja Kepala Sekolah', 'kinerja-kepsek.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
                     <span class="flex items-center gap-3">
                         <i data-lucide="clipboard-check" class="w-4 h-4 text-blue-300 shrink-0"></i>
                         <span>Kinerja Kepala Sekolah</span>
@@ -165,7 +165,7 @@
                     <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
                 </a>
 
-                <a href="sarpras.html" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                <a href="sarpras.html" onclick="return handlePlaceholderRoute(event, 'Sarpras', 'sarpras.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
                     <span class="flex items-center gap-3">
                         <i data-lucide="building-2" class="w-4 h-4 text-blue-300 shrink-0"></i>
                         <span>Sarpras</span>
@@ -255,52 +255,19 @@
             <!-- KONTEN UTAMA DASHBOARD -->
             <main class="p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
 
-                <!-- 1. BANNER RINGKASAN TAHUN AJARAN AKTIF -->
-                <section class="bg-gradient-to-r from-navy-900 via-navy-800 to-[#1A437A] text-white rounded-2xl p-6 sm:p-7 shadow-card relative overflow-hidden">
-                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                        <div>
-                            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-white/10 px-3 py-1 rounded-full mb-2.5">
-                                <i data-lucide="school" class="w-3.5 h-3.5"></i>
-                                <span>SMP-SMA Islam Al-Hidayah (AHIS) • TA 2026/2027</span>
-                            </div>
-                            <h2 class="font-display font-extrabold text-xl sm:text-2xl leading-snug">
-                                Ringkasan Sistem Administrasi Sekolah
-                            </h2>
-                            <p class="text-xs sm:text-sm text-blue-100/85 mt-1 max-w-2xl">
-                                Pantau rekapitulasi berkas, folder buatan pengguna, dan akses cepat ke seluruh modul administrasi internal AHIS.
-                            </p>
-                        </div>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0">
-                            <div class="bg-white/10 backdrop-blur-xs rounded-xl px-4 py-3 border border-white/10">
-                                <div class="text-[11px] text-blue-200">Total File TA 25/26</div>
-                                <div id="dash-grand-2526" class="font-display font-extrabold text-lg sm:text-xl text-white mt-0.5">0 File</div>
-                            </div>
-                            <div class="bg-white/15 backdrop-blur-xs rounded-xl px-4 py-3 border border-gold-400/30">
-                                <div class="text-[11px] text-gold-400 font-semibold">Total File TA 26/27</div>
-                                <div id="dash-grand-2627" class="font-display font-extrabold text-lg sm:text-xl text-gold-400 mt-0.5">0 File</div>
-                            </div>
-                            <div class="col-span-2 sm:col-span-1 bg-white/10 backdrop-blur-xs rounded-xl px-4 py-3 border border-white/10">
-                                <div class="text-[11px] text-blue-200">Total Folder Dibuat</div>
-                                <div id="dash-grand-folders" class="font-display font-extrabold text-lg sm:text-xl text-white mt-0.5">0 Folder</div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 2. GRAFIK REKAPITULASI ANTAR MODUL (TA 2025/2026 & TA 2026/2027) -->
+                <!-- 1. GRAFIK REKAPITULASI BERKAS DAN TAHUN AJARAN -->
                 <section class="bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-slate-100">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                         <div>
                             <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-navy-800 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
                                 <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
-                                <span>Perbandingan Modul Administrasi</span>
+                                <span>Perbandingan File Data Administrasi</span>
                             </div>
-                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-navy-900">
-                                Rekapitulasi Berkas Per Modul & Tahun Ajaran
-                            </h3>
+                            <h2 class="font-display font-extrabold text-lg sm:text-xl text-navy-900">
+                                Rekapitulasi Berkas dan Tahun Ajaran
+                            </h2>
                             <p class="text-xs text-slate-500 mt-0.5">
-                                Perbandingan jumlah file pada masing-masing modul antara TA 2025/2026 dan TA 2026/2027
+                                Perbandingan Jumlah File pada Masing-masing Berkas antara Tahun Ajaran 2025/2026 dan Tahun Ajaran 2026/2027
                             </p>
                         </div>
 
@@ -326,7 +293,7 @@
                     </div>
                 </section>
 
-                <!-- 3. KARTU AKSES CEPAT MODUL-MODUL ADMINISTRASI -->
+                <!-- 2. BAGIAN BAWAH GRAFIK (KARTU RINGKASAN BERKAS SEPERTI SEBELUMNYA) -->
                 <section id="dash-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                     <!-- Diisi otomatis via JS -->
                 </section>
@@ -344,21 +311,19 @@
                 storageKey: 'ahis_kinerja_kepsek_state_v1',
                 title: 'Kinerja Kepala Sekolah',
                 href: 'kinerja-kepsek.html',
-                desc: 'Program kerja, renstra, supervisi, PKKS, dan rencana tindak lanjut',
                 icon: 'clipboard-check',
                 badgeBg: 'bg-blue-50 text-navy-800',
                 pillBg: 'bg-blue-50 text-navy-800',
                 barGrad: 'from-blue-700 to-blue-500',
                 fallback2526: 312,
                 fallback2627: 384,
-                isPlaceholder: false
+                isPlaceholder: true
             },
             {
                 key: 'tu',
                 storageKey: 'ahis_tu_state_v1',
                 title: 'Administrasi/Tatausaha',
                 href: 'administrasi-tu.html',
-                desc: 'Surat menyurat, arsip, database murid, dan database PTK',
                 icon: 'file-spreadsheet',
                 badgeBg: 'bg-emerald-50 text-emerald-600',
                 pillBg: 'bg-emerald-50 text-emerald-700',
@@ -372,7 +337,6 @@
                 storageKey: 'ahis_kesiswaan_state_v1',
                 title: 'Kesiswaan',
                 href: 'kesiswaan.html',
-                desc: 'Kedisiplinan, ekskul, prestasi, BK, alumni, dan TOR kesiswaan',
                 icon: 'users',
                 badgeBg: 'bg-amber-50 text-amber-600',
                 pillBg: 'bg-amber-50 text-amber-700',
@@ -386,7 +350,6 @@
                 storageKey: 'ahis_kurikulum_state_v1',
                 title: 'Kurikulum',
                 href: 'kurikulum.html',
-                desc: 'Kalender akademik, perangkat ajar, jadwal pelajaran, dan evaluasi',
                 icon: 'graduation-cap',
                 badgeBg: 'bg-purple-50 text-purple-600',
                 pillBg: 'bg-purple-50 text-purple-700',
@@ -400,7 +363,6 @@
                 storageKey: 'ahis_kepegawaian_state_v1',
                 title: 'Kepegawaian',
                 href: 'kepegawaian.html',
-                desc: 'Data GTK, SK penugasan, kehadiran, cuti, dan pengembangan profesi',
                 icon: 'briefcase',
                 badgeBg: 'bg-sky-50 text-sky-600',
                 pillBg: 'bg-sky-50 text-sky-700',
@@ -414,21 +376,19 @@
                 storageKey: 'ahis_sarpras_state_v1',
                 title: 'Sarpras',
                 href: 'sarpras.html',
-                desc: 'Furnitur, elektronik, APD, perkakas, kendaraan, dan aset tetap',
                 icon: 'building-2',
                 badgeBg: 'bg-indigo-50 text-indigo-600',
                 pillBg: 'bg-indigo-50 text-indigo-700',
                 barGrad: 'from-indigo-700 to-indigo-400',
                 fallback2526: 225,
                 fallback2627: 274,
-                isPlaceholder: false
+                isPlaceholder: true
             },
             {
                 key: 'laporan',
                 storageKey: 'ahis_laporan_state_v1',
                 title: 'Laporan',
                 href: 'laporan.html',
-                desc: 'Laporan keuangan kegiatan, pendapatan, dan pengeluaran sekolah',
                 icon: 'bar-chart-3',
                 badgeBg: 'bg-rose-50 text-rose-600',
                 pillBg: 'bg-rose-50 text-rose-700',
@@ -492,21 +452,10 @@
                 data: readModuleMetrics(mod)
             }));
 
-            let grand2526 = 0;
-            let grand2627 = 0;
-            let grandFolders = 0;
             let maxVal = 10;
-
             metricsList.forEach(({ data }) => {
-                grand2526 += data.files2526;
-                grand2627 += data.files2627;
-                grandFolders += data.folders;
                 maxVal = Math.max(maxVal, data.files2526, data.files2627);
             });
-
-            document.getElementById('dash-grand-2526').textContent = `${grand2526.toLocaleString('id-ID')} File`;
-            document.getElementById('dash-grand-2627').textContent = `${grand2627.toLocaleString('id-ID')} File`;
-            document.getElementById('dash-grand-folders').textContent = `${grandFolders.toLocaleString('id-ID')} Folder`;
 
             chartBarsEl.innerHTML = '';
             chartLabelsEl.innerHTML = '';
@@ -545,19 +494,13 @@
                             <div class="w-11 h-11 rounded-xl ${mod.badgeBg} group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                                 <i data-lucide="${mod.icon}" class="w-5 h-5"></i>
                             </div>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-navy-800 transition-colors">
-                                <span>Buka Modul</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                            </span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-navy-800 transition-colors"></i>
                         </div>
 
                         <div class="mt-4">
                             <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-800 group-hover:text-navy-900 leading-snug">
                                 ${escapeHtml(mod.title)}
                             </h3>
-                            <p class="text-xs text-slate-500 mt-1 line-clamp-2">
-                                ${escapeHtml(mod.desc)}
-                            </p>
                         </div>
 
                         <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
@@ -576,7 +519,7 @@
 
         function refreshDashboardSync() {
             renderDashboardUI();
-            showToast('Ringkasan Dashboard disinkronkan dengan data modul!');
+            showToast('Ringkasan Dashboard disinkronkan dengan data berkas!');
         }
 
         function handlePlaceholderRoute(event, menuName, fileName) {
