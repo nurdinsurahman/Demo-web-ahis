@@ -164,6 +164,14 @@
                     <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
                 </a>
 
+                <a href="sarpras.html" onclick="return handlePlaceholderRoute(event, 'Sarpras', 'sarpras.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="building-2" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Sarpras</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
                 <a href="laporan.html" onclick="return handlePlaceholderRoute(event, 'Laporan', 'laporan.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
                     <span class="flex items-center gap-3">
                         <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-300 shrink-0"></i>
@@ -281,7 +289,7 @@
                             <div class="relative bg-slate-50/70 rounded-2xl border border-slate-100 p-5 sm:p-6">
                                 <!-- Garis Grid Horizontal -->
                                 <div class="grid grid-cols-3 gap-4 sm:gap-8 h-56 items-end border-b border-slate-200 pb-3 px-2 sm:px-6 relative">
-                                    
+
                                     <!-- Kategori 1: Surat Menyurat & Arsip -->
                                     <div class="flex flex-col items-center h-full justify-end">
                                         <div class="flex items-end gap-2 sm:gap-3.5 h-44 w-full justify-center">
@@ -364,7 +372,7 @@
                     <!-- Kolom 1: Surat Menyurat dan Arsip -->
                     <button onclick="openCategoryModal('surat')" class="group bg-white rounded-2xl p-6 sm:p-7 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-navy-800 transition-all text-left flex flex-col justify-between cursor-pointer relative overflow-hidden">
                         <div class="flex items-start justify-between gap-4">
-                            <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                                 <i data-lucide="mail-open" class="w-6 h-6"></i>
                             </div>
                             <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-navy-800 transition-colors">
@@ -528,21 +536,48 @@
             }
         };
 
+        const TU_KEYS = ['surat', 'murid', 'ptk'];
         let tuState = loadTuState();
         let activeCategoryKey = 'surat';
 
+        function createDefaultTuState(existingFoldersByKey = {}) {
+            const state = {};
+            TU_KEYS.forEach(k => {
+                const def = DEFAULT_TU_STATE[k];
+                const prevFolders = existingFoldersByKey[k];
+                state[k] = {
+                    title: def.title,
+                    files2526: def.files2526,
+                    files2627: def.files2627,
+                    folders: Array.isArray(prevFolders) ? prevFolders : []
+                };
+            });
+            return state;
+        }
+
         function loadTuState() {
+            const fresh = createDefaultTuState();
             try {
                 const raw = localStorage.getItem(TU_STORAGE_KEY);
-                if (!raw) return structuredClone(DEFAULT_TU_STATE);
+                if (!raw) return fresh;
                 const parsed = JSON.parse(raw);
-                return {
-                    surat: { ...structuredClone(DEFAULT_TU_STATE.surat), ...(parsed.surat || {}) },
-                    murid: { ...structuredClone(DEFAULT_TU_STATE.murid), ...(parsed.murid || {}) },
-                    ptk: { ...structuredClone(DEFAULT_TU_STATE.ptk), ...(parsed.ptk || {}) }
-                };
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                    return fresh;
+                }
+                TU_KEYS.forEach(k => {
+                    const savedItem = parsed[k];
+                    if (savedItem && typeof savedItem === 'object') {
+                        fresh[k] = {
+                            ...fresh[k],
+                            files2526: Number.isFinite(Number(savedItem.files2526)) ? Number(savedItem.files2526) : fresh[k].files2526,
+                            files2627: Number.isFinite(Number(savedItem.files2627)) ? Number(savedItem.files2627) : fresh[k].files2627,
+                            folders: Array.isArray(savedItem.folders) ? savedItem.folders : []
+                        };
+                    }
+                });
+                return fresh;
             } catch (err) {
-                return structuredClone(DEFAULT_TU_STATE);
+                return fresh;
             }
         }
 
@@ -555,15 +590,25 @@
         }
 
         function resetTuDemo() {
-            localStorage.removeItem(TU_STORAGE_KEY);
-            tuState = structuredClone(DEFAULT_TU_STATE);
+            const foldersByKey = {};
+            TU_KEYS.forEach(k => {
+                foldersByKey[k] = tuState[k]?.folders || [];
+            });
+            tuState = createDefaultTuState(foldersByKey);
             saveTuState();
             renderTuUI();
             showToast('Data Administrasi/Tatausaha dikembalikan ke kondisi awal!');
         }
 
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function renderTuUI() {
-            // Update angka kartu bawah
             document.getElementById('count-file-surat').textContent = tuState.surat.files2627 + ' File';
             document.getElementById('count-folder-surat').textContent = tuState.surat.folders.length + ' Folder';
 
@@ -573,10 +618,22 @@
             document.getElementById('count-file-ptk').textContent = tuState.ptk.files2627 + ' File';
             document.getElementById('count-folder-ptk').textContent = tuState.ptk.folders.length + ' Folder';
 
-            // Update grafik bar TA 2026/2027
             document.getElementById('bar-val-surat').textContent = tuState.surat.files2627;
             document.getElementById('bar-val-murid').textContent = tuState.murid.files2627;
             document.getElementById('bar-val-ptk').textContent = tuState.ptk.files2627;
+
+            const maxVal = Math.max(
+                10,
+                ...TU_KEYS.flatMap(k => [Number(tuState[k].files2526) || 0, Number(tuState[k].files2627) || 0])
+            );
+            TU_KEYS.forEach(k => {
+                const fillEl = document.getElementById(`bar-fill-${k}`);
+                if (fillEl) {
+                    const h26 = Math.max(24, Math.round(((Number(tuState[k].files2627) || 0) / maxVal) * 164));
+                    fillEl.style.height = `${h26}px`;
+                    fillEl.title = `TA 2026/2027: ${tuState[k].files2627} File`;
+                }
+            });
 
             const totalAktif = tuState.surat.files2627 + tuState.murid.files2627 + tuState.ptk.files2627;
             document.getElementById('total-berkas-aktif').textContent = totalAktif.toLocaleString('id-ID') + ' File';
@@ -606,7 +663,7 @@
                 <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <i data-lucide="folder" class="w-4 h-4 text-amber-500 shrink-0"></i>
-                        <span class="font-semibold text-xs text-slate-700 truncate">${folder.name}</span>
+                        <span class="font-semibold text-xs text-slate-700 truncate">${escapeHtml(folder.name)}</span>
                     </div>
                     <button onclick="deleteCategoryFolder(${idx})" class="text-slate-400 hover:text-rose-600 cursor-pointer" title="Hapus Folder">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -680,11 +737,12 @@
 
         function showToast(message) {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'bg-navy-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 fade-in pointer-events-auto max-w-sm';
             toast.innerHTML = `
                 <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
-                <span>${message}</span>
+                <span>${escapeHtml(message)}</span>
             `;
             container.appendChild(toast);
             setTimeout(() => {
@@ -694,10 +752,10 @@
             }, 3500);
         }
 
-        window.onload = function() {
+        document.addEventListener('DOMContentLoaded', function() {
             renderTuUI();
             lucide.createIcons();
-        };
+        });
     </script>
 </body>
 </html>
