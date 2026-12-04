@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesiswaan - Sistem Administrasi AHIS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#13315C',
+                            900: '#0F294A',
+                            950: '#091A30',
+                        },
+                        gold: {
+                            400: '#F7C23C',
+                            500: '#F4B41A',
+                            600: '#D99B08',
+                        },
+                        surface: '#F4F6F9',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(15, 41, 74, 0.06)',
+                        'card': '0 10px 30px -5px rgba(15, 41, 74, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F6F9;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-navy-800 selection:text-white">
+
+    <!-- STRIP INFORMASI DEMO INTERNAL -->
+    <div class="bg-navy-950 text-white text-xs py-1.5 px-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 sticky top-0 z-50">
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-semibold border border-gold-400/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+                Sistem Administrasi Internal (kesiswaan.html)
+            </span>
+            <span class="hidden md:inline text-slate-300">Modul Kesiswaan SMP-SMA Islam Al-Hidayah</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="resetKesiswaanDemo()" title="Kembalikan data simulasi Kesiswaan ke kondisi awal" class="px-2.5 py-1 rounded-md font-medium bg-white/10 hover:bg-rose-500/80 text-slate-200 hover:text-white flex items-center gap-1 transition-all cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset Data</span>
+            </button>
+            <a href="index.html" class="px-3 py-1 rounded-md font-semibold bg-gold-500 hover:bg-gold-400 text-navy-950 flex items-center gap-1 transition-all">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                <span>Website Publik</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="min-h-screen flex bg-[#F4F6F9] fade-in">
+
+        <!-- SIDEBAR KHUSUS SISTEM ADMINISTRASI SEKOLAH (INTERNAL) -->
+        <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#13315C] to-[#0B1F3A] text-white flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0 shadow-xl">
+
+            <div class="h-20 px-5 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 shrink-0">
+                        <img src="logo-ahis.png" alt="Logo AHIS" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-lg tracking-tight leading-none">AHIS</div>
+                        <div class="text-[11px] text-blue-200/80 mt-1">Sistem Administrasi Sekolah</div>
+                    </div>
+                </div>
+                <button onclick="toggleAdminSidebar()" class="lg:hidden text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto text-sm">
+                <a href="admin.html" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Dashboard</span>
+                    </span>
+                </a>
+
+                <a href="kinerja-kepsek.html" onclick="return handlePlaceholderRoute(event, 'Kinerja Kepala Sekolah', 'kinerja-kepsek.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Kinerja Kepala Sekolah</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
+                <a href="administrasi-tu.html" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Administrasi/Tatausaha</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
+                <!-- MENU AKTIF: Kesiswaan -->
+                <a href="kesiswaan.html" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-500/25 text-white font-semibold border border-blue-400/20 shadow-sm transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="users" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                        <span>Kesiswaan</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                </a>
+
+                <a href="kurikulum.html" onclick="return handlePlaceholderRoute(event, 'Kurikulum', 'kurikulum.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Kurikulum</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
+                <a href="kepegawaian.html" onclick="return handlePlaceholderRoute(event, 'Kepegawaian', 'kepegawaian.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Kepegawaian</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
+                <a href="laporan.html" onclick="return handlePlaceholderRoute(event, 'Laporan', 'laporan.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Laporan</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
+                <a href="pengaturan.html" onclick="return handlePlaceholderRoute(event, 'Pengaturan', 'pengaturan.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="settings" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Pengaturan</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <a href="index.html" class="w-full bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-semibold text-xs py-3 px-3.5 rounded-xl flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span>Kembali ke Website Publik</span>
+                </a>
+            </div>
+        </aside>
+
+        <div id="admin-sidebar-backdrop" onclick="toggleAdminSidebar()" class="hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden"></div>
+
+        <!-- MAIN CONTENT KESISWAAN -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <!-- HEADER ATAS TETAP DIPERTAHANKAN -->
+            <header class="h-20 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-[33px] sm:top-[31px] z-20">
+                <div class="flex items-center gap-3.5">
+                    <button onclick="toggleAdminSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <h1 id="admin-page-title" class="font-display font-bold text-lg sm:text-xl text-slate-800">
+                        Kesiswaan
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <button onclick="showToast('Rekap kegiatan kesiswaan & prestasi murid diperbarui')" class="relative p-2.5 rounded-full text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                    </button>
+
+                    <div class="h-7 w-[1px] bg-slate-200 hidden sm:block"></div>
+
+                    <div class="relative">
+                        <button onclick="toggleDropdown('admin-user-menu')" class="flex items-center gap-3 text-left hover:bg-slate-50 p-1.5 rounded-xl transition-colors cursor-pointer">
+                            <div class="w-9 h-9 rounded-full bg-navy-800 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                NS
+                            </div>
+                            <div class="hidden sm:block">
+                                <div class="text-sm font-bold text-slate-800 leading-tight">Nurdin Surahman</div>
+                                <div class="text-[11px] text-slate-500">Administrator</div>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+
+                        <div id="admin-user-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-card border border-slate-200/80 py-1.5 z-50 fade-in">
+                            <div class="px-4 py-2 border-b border-slate-100 sm:hidden">
+                                <div class="text-xs font-bold text-slate-800">Nurdin Surahman</div>
+                                <div class="text-[11px] text-slate-500">Administrator</div>
+                            </div>
+                            <button onclick="showToast('Profil Administrator: Nurdin Surahman (Super Admin)')" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="user-cog" class="w-4 h-4 text-slate-400"></i>
+                                <span>Pengaturan Akun</span>
+                            </button>
+                            <a href="index.html" class="w-full text-left px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                                <span>Logout ke Website Publik</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KONTEN UTAMA KESISWAAN -->
+            <main class="p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+
+                <!-- 1. GRAFIK BAR PER TAHUN AJARAN (2025/2026 & 2026/2027) -->
+                <section class="bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-navy-800 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+                                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+                                <span>Statistik Dokumen Kesiswaan</span>
+                            </div>
+                            <h2 class="font-display font-extrabold text-lg sm:text-xl text-navy-900">
+                                Grafik Rekapitulasi Berkas Per Tahun Ajaran
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Perbandingan jumlah file kesiswaan antara Tahun Ajaran 2025/2026 dan 2026/2027
+                            </p>
+                        </div>
+
+                        <!-- Legenda Tahun Ajaran -->
+                        <div class="flex flex-wrap items-center gap-4 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 text-xs font-semibold">
+                            <div class="flex items-center gap-2 text-slate-700">
+                                <span class="w-3 h-3 rounded-sm bg-slate-400 inline-block"></span>
+                                <span>TA 2025/2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-navy-900">
+                                <span class="w-3 h-3 rounded-sm bg-navy-800 inline-block"></span>
+                                <span>TA 2026/2027 (Aktif)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Area Grafik Bar Grouped -->
+                    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                        <div class="lg:col-span-9">
+                            <div class="relative bg-slate-50/70 rounded-2xl border border-slate-100 p-4 sm:p-6">
+                                <div class="grid grid-cols-6 gap-2 sm:gap-4 h-56 items-end border-b border-slate-200 pb-3 px-1 sm:px-3">
+
+                                    <!-- 1. Kedisiplinan & Ketertiban -->
+                                    <div class="flex flex-col items-center h-full justify-end">
+                                        <div class="flex items-end gap-1 sm:gap-1.5 h-44 w-full justify-center">
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar25-disiplin" class="text-[10px] font-bold text-slate-500 mb-1">42</span>
+                                                <div id="bar25-fill-disiplin" class="w-full bg-slate-400/90 hover:bg-slate-500 rounded-t-md transition-all duration-500" style="height: 68px;"></div>
+                                            </div>
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar26-disiplin" class="text-[10px] font-extrabold text-navy-900 mb-1">54</span>
+                                                <div id="bar26-fill-disiplin" class="w-full bg-gradient-to-t from-navy-900 to-blue-600 hover:brightness-110 rounded-t-md transition-all duration-500" style="height: 88px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. Ekstrakurikuler -->
+                                    <div class="flex flex-col items-center h-full justify-end">
+                                        <div class="flex items-end gap-1 sm:gap-1.5 h-44 w-full justify-center">
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar25-ekskul" class="text-[10px] font-bold text-slate-500 mb-1">68</span>
+                                                <div id="bar25-fill-ekskul" class="w-full bg-slate-400/90 hover:bg-slate-500 rounded-t-md transition-all duration-500" style="height: 108px;"></div>
+                                            </div>
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar26-ekskul" class="text-[10px] font-extrabold text-navy-900 mb-1">83</span>
+                                                <div id="bar26-fill-ekskul" class="w-full bg-gradient-to-t from-navy-900 to-emerald-500 hover:brightness-110 rounded-t-md transition-all duration-500" style="height: 134px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3. Pembinaan & Prestasi -->
+                                    <div class="flex flex-col items-center h-full justify-end">
+                                        <div class="flex items-end gap-1 sm:gap-1.5 h-44 w-full justify-center">
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar25-prestasi" class="text-[10px] font-bold text-slate-500 mb-1">55</span>
+                                                <div id="bar25-fill-prestasi" class="w-full bg-slate-400/90 hover:bg-slate-500 rounded-t-md transition-all duration-500" style="height: 88px;"></div>
+                                            </div>
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar26-prestasi" class="text-[10px] font-extrabold text-navy-900 mb-1">76</span>
+                                                <div id="bar26-fill-prestasi" class="w-full bg-gradient-to-t from-navy-900 to-gold-500 hover:brightness-110 rounded-t-md transition-all duration-500" style="height: 122px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4. Bimbingan & Konseling -->
+                                    <div class="flex flex-col items-center h-full justify-end">
+                                        <div class="flex items-end gap-1 sm:gap-1.5 h-44 w-full justify-center">
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar25-bk" class="text-[10px] font-bold text-slate-500 mb-1">39</span>
+                                                <div id="bar25-fill-bk" class="w-full bg-slate-400/90 hover:bg-slate-500 rounded-t-md transition-all duration-500" style="height: 62px;"></div>
+                                            </div>
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar26-bk" class="text-[10px] font-extrabold text-navy-900 mb-1">47</span>
+                                                <div id="bar26-fill-bk" class="w-full bg-gradient-to-t from-navy-900 to-purple-500 hover:brightness-110 rounded-t-md transition-all duration-500" style="height: 76px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 5. Alumni -->
+                                    <div class="flex flex-col items-center h-full justify-end">
+                                        <div class="flex items-end gap-1 sm:gap-1.5 h-44 w-full justify-center">
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar25-alumni" class="text-[10px] font-bold text-slate-500 mb-1">94</span>
+                                                <div id="bar25-fill-alumni" class="w-full bg-slate-400/90 hover:bg-slate-500 rounded-t-md transition-all duration-500" style="height: 148px;"></div>
+                                            </div>
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar26-alumni" class="text-[10px] font-extrabold text-navy-900 mb-1">118</span>
+                                                <div id="bar26-fill-alumni" class="w-full bg-gradient-to-t from-navy-900 to-sky-500 hover:brightness-110 rounded-t-md transition-all duration-500" style="height: 168px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 6. TOR Kesiswaan -->
+                                    <div class="flex flex-col items-center h-full justify-end">
+                                        <div class="flex items-end gap-1 sm:gap-1.5 h-44 w-full justify-center">
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar25-tor" class="text-[10px] font-bold text-slate-500 mb-1">19</span>
+                                                <div id="bar25-fill-tor" class="w-full bg-slate-400/90 hover:bg-slate-500 rounded-t-md transition-all duration-500" style="height: 36px;"></div>
+                                            </div>
+                                            <div class="flex flex-col items-center w-4 sm:w-6">
+                                                <span id="bar26-tor" class="text-[10px] font-extrabold text-navy-900 mb-1">28</span>
+                                                <div id="bar26-fill-tor" class="w-full bg-gradient-to-t from-navy-900 to-rose-500 hover:brightness-110 rounded-t-md transition-all duration-500" style="height: 52px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Label Sumbu X -->
+                                <div class="grid grid-cols-6 gap-2 sm:gap-4 pt-3 px-1 sm:px-3 text-center">
+                                    <div class="text-[10px] sm:text-xs font-bold text-slate-700 leading-tight">Kedisiplinan & Ketertiban</div>
+                                    <div class="text-[10px] sm:text-xs font-bold text-slate-700 leading-tight">Ekstrakurikuler</div>
+                                    <div class="text-[10px] sm:text-xs font-bold text-slate-700 leading-tight">Pembinaan & Prestasi</div>
+                                    <div class="text-[10px] sm:text-xs font-bold text-slate-700 leading-tight">Bimbingan & Konseling</div>
+                                    <div class="text-[10px] sm:text-xs font-bold text-slate-700 leading-tight">Alumni</div>
+                                    <div class="text-[10px] sm:text-xs font-bold text-slate-700 leading-tight">TOR Kesiswaan</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Angka Samping Grafik -->
+                        <div class="lg:col-span-3 space-y-3">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="text-[11px] font-semibold text-slate-500">Total File TA 2025/2026</div>
+                                <div id="total-kesiswaan-2526" class="font-display font-extrabold text-xl text-slate-700 mt-0.5">317 File</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Arsip tahun ajaran lalu</div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+                                <div class="text-[11px] font-semibold text-navy-800">Total File TA 2026/2027</div>
+                                <div id="total-kesiswaan-2627" class="font-display font-extrabold text-xl text-navy-900 mt-0.5">409 File</div>
+                                <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">Data aktif berjalan</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. 6 KARTU TOMBOL KESISWAAN (BAGIAN BAWAH GRAFIK) -->
+                <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+                    <!-- 1. Kedisiplinan & Ketertiban -->
+                    <button onclick="openKesiswaanModal('disiplin')" class="group bg-white rounded-2xl p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-navy-800 transition-all text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-navy-800 transition-colors">
+                                <span>Buka Folder</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+
+                        <div class="mt-5">
+                            <h3 class="font-display font-extrabold text-lg text-slate-800 group-hover:text-navy-900 leading-snug">
+                                Kedisiplinan & Ketertiban
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Tata tertib murid, rekap kehadiran, dan catatan pembinaan sikap
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-navy-800 bg-blue-50 px-3 py-1 rounded-lg">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span id="file-count-disiplin">54 File</span>
+                            </span>
+                            <span id="folder-count-disiplin" class="text-slate-500 font-medium">0 Folder</span>
+                        </div>
+                    </button>
+
+                    <!-- 2. Ekstrakurikuler -->
+                    <button onclick="openKesiswaanModal('ekskul')" class="group bg-white rounded-2xl p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-emerald-600 transition-all text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-emerald-700 transition-colors">
+                                <span>Buka Folder</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+
+                        <div class="mt-5">
+                            <h3 class="font-display font-extrabold text-lg text-slate-800 group-hover:text-emerald-900 leading-snug">
+                                Ekstrakurikuler
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Jadwal latihan, keanggotaan ekskul, Pramuka, dan program kerja pembina
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span id="file-count-ekskul">83 File</span>
+                            </span>
+                            <span id="folder-count-ekskul" class="text-slate-500 font-medium">0 Folder</span>
+                        </div>
+                    </button>
+
+                    <!-- 3. Pembinaan & Prestasi -->
+                    <button onclick="openKesiswaanModal('prestasi')" class="group bg-white rounded-2xl p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-amber-500 transition-all text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-gold-500 group-hover:text-navy-950 flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="trophy" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-amber-700 transition-colors">
+                                <span>Buka Folder</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+
+                        <div class="mt-5">
+                            <h3 class="font-display font-extrabold text-lg text-slate-800 group-hover:text-amber-900 leading-snug">
+                                Pembinaan & Prestasi
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Arsip kejuaraan akademik & non-akademik, sertifikat, dan pembinaan lomba
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-lg">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span id="file-count-prestasi">76 File</span>
+                            </span>
+                            <span id="folder-count-prestasi" class="text-slate-500 font-medium">0 Folder</span>
+                        </div>
+                    </button>
+
+                    <!-- 4. Bimbingan & Konseling -->
+                    <button onclick="openKesiswaanModal('bk')" class="group bg-white rounded-2xl p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-purple-600 transition-all text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-purple-700 transition-colors">
+                                <span>Buka Folder</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+
+                        <div class="mt-5">
+                            <h3 class="font-display font-extrabold text-lg text-slate-800 group-hover:text-purple-900 leading-snug">
+                                Bimbingan & Konseling
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Layanan konseling murid, pemetaan minat & bakat, serta pendampingan karier
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-lg">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span id="file-count-bk">47 File</span>
+                            </span>
+                            <span id="folder-count-bk" class="text-slate-500 font-medium">0 Folder</span>
+                        </div>
+                    </button>
+
+                    <!-- 5. Alumni -->
+                    <button onclick="openKesiswaanModal('alumni')" class="group bg-white rounded-2xl p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-sky-600 transition-all text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-sky-700 transition-colors">
+                                <span>Buka Folder</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+
+                        <div class="mt-5">
+                            <h3 class="font-display font-extrabold text-lg text-slate-800 group-hover:text-sky-900 leading-snug">
+                                Alumni
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Data lulusan, tracer study perguruan tinggi, dan jejaring alumni AHIS
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-lg">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span id="file-count-alumni">118 File</span>
+                            </span>
+                            <span id="folder-count-alumni" class="text-slate-500 font-medium">0 Folder</span>
+                        </div>
+                    </button>
+
+                    <!-- 6. TOR Kesiswaan -->
+                    <button onclick="openKesiswaanModal('tor')" class="group bg-white rounded-2xl p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-rose-600 transition-all text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 group-hover:text-rose-700 transition-colors">
+                                <span>Buka Folder</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+
+                        <div class="mt-5">
+                            <h3 class="font-display font-extrabold text-lg text-slate-800 group-hover:text-rose-900 leading-snug">
+                                TOR Kesiswaan
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Term of Reference kegiatan, kerangka acuan program, dan RAB kegiatan murid
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-rose-700 bg-rose-50 px-3 py-1 rounded-lg">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span id="file-count-tor">28 File</span>
+                            </span>
+                            <span id="folder-count-tor" class="text-slate-500 font-medium">0 Folder</span>
+                        </div>
+                    </button>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL KATEGORI KESISWAAN -->
+    <div id="modal-kesiswaan-detail" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl fade-in">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 id="modal-ks-title" class="font-display font-bold text-base sm:text-lg">Kategori Kesiswaan</h3>
+                    <p id="modal-ks-subtitle" class="text-xs text-gold-400">Tahun Ajaran 2026/2027</p>
+                </div>
+                <button onclick="closeModal('modal-kesiswaan-detail')" class="text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 text-sm">
+                <form onsubmit="addFolderToKesiswaan(event)" class="flex gap-2">
+                    <input type="text" id="ks-new-folder-input" required placeholder="Nama folder baru di bagian ini..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-navy-800">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer">
+                        <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                        <span>Tambah Folder</span>
+                    </button>
+                </form>
+
+                <div>
+                    <div class="text-xs font-bold text-slate-700 mb-2">Daftar Folder (<span id="modal-ks-folder-count">0</span>)</div>
+                    <div id="modal-ks-folder-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <button type="button" onclick="simulateAddFileToKesiswaan()" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="file-plus" class="w-3.5 h-3.5"></i>
+                        <span>+ Tambah 1 File Simulasi</span>
+                    </button>
+                    <button type="button" onclick="closeModal('modal-kesiswaan-detail')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium text-xs hover:bg-slate-50 cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        const KS_STORAGE_KEY = 'ahis_kesiswaan_state_v1';
+
+        const DEFAULT_KS_STATE = {
+            disiplin: { title: 'Kedisiplinan & Ketertiban', files2526: 42, files2627: 54, folders: [] },
+            ekskul:   { title: 'Ekstrakurikuler',           files2526: 68, files2627: 83, folders: [] },
+            prestasi: { title: 'Pembinaan & Prestasi',      files2526: 55, files2627: 76, folders: [] },
+            bk:       { title: 'Bimbingan & Konseling',     files2526: 39, files2627: 47, folders: [] },
+            alumni:   { title: 'Alumni',                    files2526: 94, files2627: 118, folders: [] },
+            tor:      { title: 'TOR Kesiswaan',             files2526: 19, files2627: 28, folders: [] }
+        };
+
+        const KS_KEYS = ['disiplin', 'ekskul', 'prestasi', 'bk', 'alumni', 'tor'];
+        let ksState = loadKsState();
+        let activeKsKey = 'disiplin';
+
+        function loadKsState() {
+            try {
+                const raw = localStorage.getItem(KS_STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_KS_STATE);
+                const parsed = JSON.parse(raw);
+                const merged = {};
+                KS_KEYS.forEach(k => {
+                    merged[k] = {
+                        ...structuredClone(DEFAULT_KS_STATE[k]),
+                        ...(parsed[k] || {}),
+                        folders: Array.isArray(parsed[k]?.folders) ? parsed[k].folders : []
+                    };
+                });
+                return merged;
+            } catch (err) {
+                return structuredClone(DEFAULT_KS_STATE);
+            }
+        }
+
+        function saveKsState() {
+            try {
+                localStorage.setItem(KS_STORAGE_KEY, JSON.stringify(ksState));
+            } catch (err) {
+                console.warn('Gagal menyimpan state Kesiswaan:', err);
+            }
+        }
+
+        function resetKesiswaanDemo() {
+            localStorage.removeItem(KS_STORAGE_KEY);
+            ksState = structuredClone(DEFAULT_KS_STATE);
+            saveKsState();
+            renderKesiswaanUI();
+            showToast('Data Kesiswaan dikembalikan ke kondisi awal!');
+        }
+
+        function renderKesiswaanUI() {
+            let sum2526 = 0;
+            let sum2627 = 0;
+
+            KS_KEYS.forEach(key => {
+                const item = ksState[key];
+                sum2526 += Number(item.files2526) || 0;
+                sum2627 += Number(item.files2627) || 0;
+
+                const fileEl = document.getElementById(`file-count-${key}`);
+                const folderEl = document.getElementById(`folder-count-${key}`);
+                const bar25Val = document.getElementById(`bar25-${key}`);
+                const bar26Val = document.getElementById(`bar26-${key}`);
+                const bar25Fill = document.getElementById(`bar25-fill-${key}`);
+                const bar26Fill = document.getElementById(`bar26-fill-${key}`);
+
+                if (fileEl) fileEl.textContent = `${item.files2627} File`;
+                if (folderEl) folderEl.textContent = `${item.folders.length} Folder`;
+                if (bar25Val) bar25Val.textContent = item.files2526;
+                if (bar26Val) bar26Val.textContent = item.files2627;
+
+                const h25 = Math.max(24, Math.min(168, Math.round((item.files2526 / 120) * 168)));
+                const h26 = Math.max(28, Math.min(168, Math.round((item.files2627 / 120) * 168)));
+                if (bar25Fill) bar25Fill.style.height = `${h25}px`;
+                if (bar26Fill) bar26Fill.style.height = `${h26}px`;
+            });
+
+            document.getElementById('total-kesiswaan-2526').textContent = `${sum2526.toLocaleString('id-ID')} File`;
+            document.getElementById('total-kesiswaan-2627').textContent = `${sum2627.toLocaleString('id-ID')} File`;
+        }
+
+        function openKesiswaanModal(key) {
+            activeKsKey = key;
+            const item = ksState[key];
+            document.getElementById('modal-ks-title').textContent = item.title;
+            document.getElementById('modal-ks-subtitle').textContent = `Total ${item.files2627} File • Tahun Ajaran 2026/2027`;
+            renderKesiswaanFolders();
+            document.getElementById('modal-kesiswaan-detail').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function renderKesiswaanFolders() {
+            const item = ksState[activeKsKey];
+            const listEl = document.getElementById('modal-ks-folder-list');
+            document.getElementById('modal-ks-folder-count').textContent = item.folders.length;
+
+            if (item.folders.length === 0) {
+                listEl.innerHTML = `<div class="text-xs text-slate-400 bg-slate-50 p-4 rounded-xl text-center border border-slate-100">Belum ada folder dibuat pada bagian ini (0 folder).</div>`;
+                return;
+            }
+
+            listEl.innerHTML = item.folders.map((folder, idx) => `
+                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i data-lucide="folder" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                        <span class="font-semibold text-xs text-slate-700 truncate">${folder.name}</span>
+                    </div>
+                    <button onclick="deleteKesiswaanFolder(${idx})" class="text-slate-400 hover:text-rose-600 cursor-pointer" title="Hapus Folder">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addFolderToKesiswaan(e) {
+            e.preventDefault();
+            const input = document.getElementById('ks-new-folder-input');
+            const name = input.value.trim();
+            if (!name) return;
+
+            ksState[activeKsKey].folders.unshift({ name });
+            saveKsState();
+            renderKesiswaanUI();
+            renderKesiswaanFolders();
+            input.value = '';
+            showToast(`Folder "${name}" ditambahkan ke ${ksState[activeKsKey].title}`);
+        }
+
+        function deleteKesiswaanFolder(idx) {
+            ksState[activeKsKey].folders.splice(idx, 1);
+            saveKsState();
+            renderKesiswaanUI();
+            renderKesiswaanFolders();
+        }
+
+        function simulateAddFileToKesiswaan() {
+            ksState[activeKsKey].files2627 += 1;
+            saveKsState();
+            renderKesiswaanUI();
+            document.getElementById('modal-ks-subtitle').textContent = `Total ${ksState[activeKsKey].files2627} File • Tahun Ajaran 2026/2027`;
+            showToast(`+1 file baru ditambahkan ke ${ksState[activeKsKey].title}`);
+        }
+
+        function handlePlaceholderRoute(event, menuName, fileName) {
+            if (window.location.protocol === 'file:') {
+                event.preventDefault();
+                showToast(`Halaman "${menuName}" (${fileName}) siap dibuatkan berikutnya`);
+                return false;
+            }
+            return true;
+        }
+
+        function toggleAdminSidebar() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const backdrop = document.getElementById('admin-sidebar-backdrop');
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        }
+
+        function toggleDropdown(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('#admin-user-menu') && !e.target.closest('button[onclick*="admin-user-menu"]')) {
+                const adminMenu = document.getElementById('admin-user-menu');
+                if (adminMenu && !adminMenu.classList.contains('hidden')) {
+                    adminMenu.classList.add('hidden');
+                }
+            }
+        });
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-navy-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 fade-in pointer-events-auto max-w-sm';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        window.onload = function() {
+            renderKesiswaanUI();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
