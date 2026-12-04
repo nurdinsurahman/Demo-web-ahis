@@ -171,7 +171,7 @@
                     </span>
                     <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
                 </a>
-                
+
                 <a href="laporan.html" onclick="return handlePlaceholderRoute(event, 'Laporan', 'laporan.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
                     <span class="flex items-center gap-3">
                         <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-300 shrink-0"></i>
@@ -380,16 +380,17 @@
             { key: 'pkks',        title: 'Hasil PKKS',              desc: 'Penilaian Kinerja Kepala Sekolah dan dokumen evaluasi mutu',    icon: 'award',          badgeBg: 'bg-teal-50 text-teal-600',      pillBg: 'bg-teal-50 text-teal-700',       barGrad: 'from-teal-700 to-teal-400' }
         ];
 
-        function generateRandomKepegawaianState() {
+        function generateRandomKepegawaianState(existingFoldersByKey = {}) {
             const state = {};
             KEPEGAWAIAN_ITEMS.forEach(item => {
                 const base2526 = Math.floor(Math.random() * 55) + 18;
                 const base2627 = base2526 + Math.floor(Math.random() * 22) + 4;
+                const prevFolders = existingFoldersByKey[item.key];
                 state[item.key] = {
                     title: item.title,
                     files2526: base2526,
                     files2627: base2627,
-                    folders: []
+                    folders: Array.isArray(prevFolders) ? prevFolders : []
                 };
             });
             return state;
@@ -399,23 +400,28 @@
         let activeKpKey = 'datapegawai';
 
         function loadKpState() {
+            const fresh = generateRandomKepegawaianState();
             try {
                 const raw = localStorage.getItem(KP_STORAGE_KEY);
-                if (!raw) return generateRandomKepegawaianState();
+                if (!raw) return fresh;
                 const parsed = JSON.parse(raw);
-                const fresh = generateRandomKepegawaianState();
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                    return fresh;
+                }
                 KEPEGAWAIAN_ITEMS.forEach(item => {
-                    if (parsed[item.key]) {
+                    const savedItem = parsed[item.key];
+                    if (savedItem && typeof savedItem === 'object') {
                         fresh[item.key] = {
                             ...fresh[item.key],
-                            ...parsed[item.key],
-                            folders: Array.isArray(parsed[item.key].folders) ? parsed[item.key].folders : []
+                            files2526: Number.isFinite(Number(savedItem.files2526)) ? Number(savedItem.files2526) : fresh[item.key].files2526,
+                            files2627: Number.isFinite(Number(savedItem.files2627)) ? Number(savedItem.files2627) : fresh[item.key].files2627,
+                            folders: Array.isArray(savedItem.folders) ? savedItem.folders : []
                         };
                     }
                 });
                 return fresh;
             } catch (err) {
-                return generateRandomKepegawaianState();
+                return fresh;
             }
         }
 
@@ -428,8 +434,11 @@
         }
 
         function resetKepegawaianDemo() {
-            localStorage.removeItem(KP_STORAGE_KEY);
-            kpState = generateRandomKepegawaianState();
+            const foldersByKey = {};
+            KEPEGAWAIAN_ITEMS.forEach(item => {
+                foldersByKey[item.key] = kpState[item.key]?.folders || [];
+            });
+            kpState = generateRandomKepegawaianState(foldersByKey);
             saveKpState();
             renderKepegawaianUI();
             showToast('Jumlah file Kepegawaian diperbarui secara acak & disimpan!');
@@ -623,11 +632,12 @@
 
         function showToast(message) {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'bg-navy-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 fade-in pointer-events-auto max-w-sm';
             toast.innerHTML = `
                 <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
-                <span>${message}</span>
+                <span>${escapeHtml(message)}</span>
             `;
             container.appendChild(toast);
             setTimeout(() => {
@@ -637,10 +647,10 @@
             }, 3500);
         }
 
-        window.onload = function() {
+        document.addEventListener('DOMContentLoaded', function() {
             renderKepegawaianUI();
             lucide.createIcons();
-        };
+        });
     </script>
 </body>
 </html>
