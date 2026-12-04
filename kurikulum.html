@@ -164,6 +164,14 @@
                     <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
                 </a>
 
+                <a href="sarpras.html" onclick="return handlePlaceholderRoute(event, 'Sarpras', 'sarpras.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="building-2" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                        <span>Sarpras</span>
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 shrink-0"></i>
+                </a>
+
                 <a href="laporan.html" onclick="return handlePlaceholderRoute(event, 'Laporan', 'laporan.html')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
                     <span class="flex items-center gap-3">
                         <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-300 shrink-0"></i>
@@ -374,16 +382,17 @@
             { key: 'tahfidz',   title: 'Tahfidz',              desc: 'Setoran hafalan, murojaah, dan evaluasi tahfidz',   icon: 'book-marked',   badgeBg: 'bg-cyan-50 text-cyan-700',      pillBg: 'bg-cyan-50 text-cyan-800',       barGrad: 'from-cyan-700 to-cyan-400' }
         ];
 
-        function generateRandomKurikulumState() {
+        function generateRandomKurikulumState(existingFoldersByKey = {}) {
             const state = {};
             KURIKULUM_ITEMS.forEach(item => {
                 const base2526 = Math.floor(Math.random() * 65) + 25;
                 const base2627 = base2526 + Math.floor(Math.random() * 25) + 5;
+                const prevFolders = existingFoldersByKey[item.key];
                 state[item.key] = {
                     title: item.title,
                     files2526: base2526,
                     files2627: base2627,
-                    folders: []
+                    folders: Array.isArray(prevFolders) ? prevFolders : []
                 };
             });
             return state;
@@ -393,23 +402,28 @@
         let activeKrKey = 'atp';
 
         function loadKrState() {
+            const fresh = generateRandomKurikulumState();
             try {
                 const raw = localStorage.getItem(KR_STORAGE_KEY);
-                if (!raw) return generateRandomKurikulumState();
+                if (!raw) return fresh;
                 const parsed = JSON.parse(raw);
-                const fresh = generateRandomKurikulumState();
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                    return fresh;
+                }
                 KURIKULUM_ITEMS.forEach(item => {
-                    if (parsed[item.key]) {
+                    const savedItem = parsed[item.key];
+                    if (savedItem && typeof savedItem === 'object') {
                         fresh[item.key] = {
                             ...fresh[item.key],
-                            ...parsed[item.key],
-                            folders: Array.isArray(parsed[item.key].folders) ? parsed[item.key].folders : []
+                            files2526: Number.isFinite(Number(savedItem.files2526)) ? Number(savedItem.files2526) : fresh[item.key].files2526,
+                            files2627: Number.isFinite(Number(savedItem.files2627)) ? Number(savedItem.files2627) : fresh[item.key].files2627,
+                            folders: Array.isArray(savedItem.folders) ? savedItem.folders : []
                         };
                     }
                 });
                 return fresh;
             } catch (err) {
-                return generateRandomKurikulumState();
+                return fresh;
             }
         }
 
@@ -422,8 +436,11 @@
         }
 
         function resetKurikulumDemo() {
-            localStorage.removeItem(KR_STORAGE_KEY);
-            krState = generateRandomKurikulumState();
+            const foldersByKey = {};
+            KURIKULUM_ITEMS.forEach(item => {
+                foldersByKey[item.key] = krState[item.key]?.folders || [];
+            });
+            krState = generateRandomKurikulumState(foldersByKey);
             saveKrState();
             renderKurikulumUI();
             showToast('Jumlah file Kurikulum diperbarui secara acak & disimpan!');
@@ -617,11 +634,12 @@
 
         function showToast(message) {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'bg-navy-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 fade-in pointer-events-auto max-w-sm';
             toast.innerHTML = `
                 <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
-                <span>${message}</span>
+                <span>${escapeHtml(message)}</span>
             `;
             container.appendChild(toast);
             setTimeout(() => {
@@ -631,10 +649,10 @@
             }, 3500);
         }
 
-        window.onload = function() {
+        document.addEventListener('DOMContentLoaded', function() {
             renderKurikulumUI();
             lucide.createIcons();
-        };
+        });
     </script>
 </body>
 </html>
