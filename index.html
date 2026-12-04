@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMP-SMA Islam Al-Hidayah (AHIS) - Sistem Informasi & Administrasi</title>
+    <title>SMP-SMA Islam Al-Hidayah (AHIS) - Sistem Informasi Sekolah</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -56,7 +56,6 @@
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -75,816 +74,487 @@
 </head>
 <body class="antialiased selection:bg-navy-800 selection:text-white">
 
-    <!-- FLOATING PROTOTYPE VIEW SWITCHER BAR (Helper untuk mempermudah pengujian 2 tampilan) -->
-    <div id="prototype-bar" class="bg-navy-950 text-white text-xs py-1.5 px-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 sticky top-0 z-50">
+    <!-- STRIP INFORMASI DEMO -->
+    <div class="bg-navy-950 text-white text-xs py-1.5 px-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 sticky top-0 z-50">
         <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-semibold border border-gold-400/20">
                 <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
-                Mode Demo (Penyimpanan Lokal Browser)
+                Portal Informasi Publik (index.html)
             </span>
-            <span class="hidden md:inline text-slate-300">Data tersimpan otomatis di browser ini tanpa perlu domain & hosting dulu:</span>
+            <span class="hidden md:inline text-slate-300">SMP-SMA Islam Al-Hidayah • Terintegrasi penyimpanan lokal browser</span>
         </div>
         <div class="flex items-center gap-2">
-            <button onclick="resetDemoData()" title="Kembalikan seluruh data demo ke kondisi awal" class="px-2.5 py-1 rounded-md font-medium bg-white/10 hover:bg-rose-500/80 text-slate-200 hover:text-white flex items-center gap-1 transition-all cursor-pointer">
+            <button onclick="resetDemoData()" title="Kembalikan data pendaftaran PPDB ke kondisi awal" class="px-2.5 py-1 rounded-md font-medium bg-white/10 hover:bg-rose-500/80 text-slate-200 hover:text-white flex items-center gap-1 transition-all cursor-pointer">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                <span>Reset Data Demo</span>
+                <span>Reset Data</span>
             </button>
-            <div class="flex items-center gap-1 bg-white/10 p-0.5 rounded-lg">
-                <button onclick="switchView('public')" id="btn-switch-public" class="px-3 py-1 rounded-md font-medium transition-all bg-gold-500 text-navy-950 shadow-sm cursor-pointer">
-1. Website Publik
-                </button>
-                <button onclick="switchView('admin')" id="btn-switch-admin" class="px-3 py-1 rounded-md font-medium transition-all text-slate-200 hover:text-white cursor-pointer">
-2. Sistem Administrasi (Internal)
-                </button>
-            </div>
+            <a href="admin.html" class="px-3 py-1 rounded-md font-semibold bg-gold-500 hover:bg-gold-400 text-navy-950 flex items-center gap-1 transition-all">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>Buka Sistem Administrasi</span>
+            </a>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- TAMPILAN 1: SISTEM INFORMASI SEKOLAH (PUBLIK)                         -->
-    <!-- ===================================================================== -->
-    <div id="view-public" class="min-h-screen flex flex-col fade-in">
-        
-        <!-- NAVBAR ATAS PUBLIK -->
-        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-[33px] sm:top-[31px] z-40 shadow-sm">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-20">
-                    
-                    <!-- Logo AHIS -->
-                    <a href="#" onclick="event.preventDefault(); showToast('Beranda SMP-SMA Islam Al-Hidayah (AHIS)')" class="flex items-center gap-3 group">
-                        <div class="w-12 h-12 shrink-0 relative flex items-center justify-center">
-                            <img src="logo-ahis.png" alt="Logo SMP-SMA Islam Al-Hidayah" class="w-full h-full object-contain group-hover:scale-105 transition-transform">
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="font-display font-extrabold text-navy-900 text-base sm:text-lg leading-tight tracking-tight">
-                                SMP-SMA Islam<br class="hidden xs:inline"> Al-Hidayah
-                            </span>
-                            <span class="text-[11px] font-medium text-slate-500 tracking-wide">
-                                Islamic School for Future Leaders
-                            </span>
-                        </div>
-                    </a>
+    <div class="min-h-screen flex fade-in">
 
-                    <!-- Menu Navigasi Desktop -->
-                    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
-                        <a href="#" onclick="event.preventDefault()" class="text-navy-800 font-semibold border-b-2 border-navy-800 py-7">Beranda</a>
-                        <div class="relative group py-7 cursor-pointer flex items-center gap-1 hover:text-navy-800 transition-colors">
-                            <span>Profil</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
-                            <div class="hidden group-hover:block absolute top-full left-0 w-48 bg-white rounded-xl shadow-card border border-slate-100 py-2 text-slate-700">
-                                <a href="#" onclick="event.preventDefault(); openModal('modal-profil')" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Visi & Misi AHIS</a>
-                                <a href="#" onclick="event.preventDefault(); openModal('modal-profil')" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Sambutan Pimpinan</a>
-                                <a href="#" onclick="event.preventDefault(); openModal('modal-profil')" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Fasilitas Kampus</a>
-                            </div>
-                        </div>
-                        <div class="relative group py-7 cursor-pointer flex items-center gap-1 hover:text-navy-800 transition-colors">
-                            <span>Program</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
-                            <div class="hidden group-hover:block absolute top-full left-0 w-56 bg-white rounded-xl shadow-card border border-slate-100 py-2 text-slate-700">
-                                <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Tahfidz Al-Qur'an</a>
-                                <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Young Researcher</a>
-                                <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Overseas Edutrip</a>
-                                <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Islamic Leadership</a>
-                            </div>
-                        </div>
-                        <div class="relative group py-7 cursor-pointer flex items-center gap-1 hover:text-navy-800 transition-colors">
-                            <span>Kegiatan</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
-                        </div>
-                        <a href="#" onclick="event.preventDefault(); openModal('modal-ppdb')" class="hover:text-navy-800 transition-colors">PPDB/SPMB</a>
-                        <a href="#berita-terbaru" class="hover:text-navy-800 transition-colors">Berita</a>
-                        <a href="#berita-terbaru" class="hover:text-navy-800 transition-colors">Galeri</a>
-                        <a href="#footer-publik" class="hover:text-navy-800 transition-colors">Kontak</a>
-                    </nav>
-
-                    <!-- Action Kanan: Search & Login Dropdown -->
-                    <div class="flex items-center gap-2.5 sm:gap-3">
-                        <button onclick="openModal('modal-search-publik')" title="Cari Informasi" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 flex items-center justify-center transition-colors">
-                            <i data-lucide="search" class="w-4 h-4"></i>
-                        </button>
-
-                        <!-- Tombol Login Dropdown -->
-                        <div class="relative" id="login-dropdown-container">
-                            <button onclick="toggleDropdown('login-dropdown-menu')" class="bg-navy-800 hover:bg-navy-900 text-white font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 shadow-sm transition-all cursor-pointer">
-                                <i data-lucide="user" class="w-4 h-4"></i>
-                                <span>Login</span>
-                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-300"></i>
-                            </button>
-
-                            <!-- Dropdown Menu Login -->
-                            <div id="login-dropdown-menu" class="hidden absolute right-0 mt-2.5 w-72 bg-white rounded-2xl shadow-card border border-slate-200/80 p-2 z-50 fade-in">
-                                <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                                    Pilih Portal Akses
-                                </div>
-                                <button onclick="switchView('admin')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-blue-50/80 transition-colors group">
-                                    <div class="w-9 h-9 rounded-lg bg-navy-800/10 text-navy-800 flex items-center justify-center shrink-0 group-hover:bg-navy-800 group-hover:text-white transition-colors">
-                                        <i data-lucide="monitor" class="w-4 h-4"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-sm font-bold text-slate-800 group-hover:text-navy-900">Login Administrasi</div>
-                                        <div class="text-xs text-slate-500">(Internal Sekolah & Bank Data)</div>
-                                    </div>
-                                </button>
-                                <div class="my-1 border-t border-slate-100"></div>
-                                <button onclick="openModal('modal-login-guru')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-amber-50/80 transition-colors group">
-                                    <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-600 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
-                                        <i data-lucide="users" class="w-4 h-4"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-sm font-bold text-slate-800 group-hover:text-navy-900">Login Guru & Karyawan</div>
-                                        <div class="text-xs text-slate-500">(e-Learning / Resource)</div>
-                                    </div>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Mobile Hamburger -->
-                        <button onclick="toggleMobilePublicMenu()" class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50">
-                            <i data-lucide="menu" class="w-5 h-5"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile Public Nav Drawer -->
-            <div id="mobile-public-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 shadow-lg">
-                <a href="#" class="block px-3 py-2 rounded-lg bg-navy-800/5 text-navy-800 font-semibold">Beranda</a>
-                <a href="#" onclick="event.preventDefault(); openModal('modal-profil')" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">Profil Sekolah</a>
-                <a href="#program-unggulan" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">Program Unggulan</a>
-                <a href="#" onclick="event.preventDefault(); openModal('modal-ppdb')" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">PPDB / SPMB 2027-2028</a>
-                <a href="#berita-terbaru" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">Berita & Kegiatan</a>
-            </div>
-        </header>
-
-        <!-- HERO SECTION -->
-        <section class="relative bg-navy-900 overflow-hidden pb-24 sm:pb-28">
-            <div class="absolute inset-0 z-0">
-                <img src="gedung-sekolah.jpg" 
-                     alt="Gedung SMP-SMA Islam Al-Hidayah" 
-                     onerror="this.src='https://placehold.co/1920x800/13315C/FFFFFF?text=Kampus+SMP-SMA+Islam+Al-Hidayah'"
-                     class="w-full h-full object-cover object-right opacity-85">
-                <div class="absolute inset-0 bg-gradient-to-r from-[#0F294A] via-[#13315C]/95 to-[#13315C]/30"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0F294A]/70 via-transparent to-transparent"></div>
-            </div>
-
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-gold-400 text-xs font-semibold tracking-wide">
-                            <i data-lucide="award" class="w-4 h-4"></i>
-                            <span>Terakreditasi A • Kurikulum Nasional & Kepesantrenan Modern</span>
-                        </div>
-
-                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-white leading-[1.15] tracking-tight">
-                            SMP-SMA Islam<br>Al-Hidayah (AHIS)
-                        </h1>
-
-                        <p class="text-slate-200 text-base sm:text-lg lg:text-xl max-w-xl leading-relaxed font-normal">
-                            Membentuk Generasi Muslim yang Berilmu, Berkarakter, dan Berdaya Saing Global.
-                        </p>
-
-                        <!-- CTA Buttons -->
-                        <div class="flex flex-wrap items-center gap-4 pt-2">
-                            <button onclick="openModal('modal-ppdb')" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-gold-500/20 flex items-center gap-3 transition-all transform hover:-translate-y-0.5 cursor-pointer">
-                                <div class="text-left leading-tight">
-                                    <div class="text-sm sm:text-base font-extrabold">PPDB / SPMB</div>
-                                    <div class="text-[11px] font-semibold opacity-90">Tahun Pelajaran 2027–2028</div>
-                                </div>
-                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                            </button>
-
-                            <button onclick="openModal('modal-profil')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/40 font-semibold px-6 py-4 rounded-xl flex items-center gap-2.5 transition-all cursor-pointer">
-                                <span class="w-6 h-6 rounded-full border border-white/70 flex items-center justify-center">
-                                    <i data-lucide="play" class="w-3 h-3 fill-white ml-0.5"></i>
-                                </span>
-                                <span>Profil Sekolah</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Badge Identitas Gedung di Kanan (Desktop Visual Accent) -->
-                    <div class="hidden lg:flex lg:col-span-5 justify-end">
-                        <div class="bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-2xl border border-white/40 max-w-xs text-center transform translate-y-4">
-                            <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-navy-800/10 flex items-center justify-center text-navy-800">
-                                <i data-lucide="building-2" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="font-display font-extrabold text-navy-900 text-base">SMP-SMA Islam Al-Hidayah</h3>
-                            <p class="text-xs text-slate-500 mt-1">Kampus Terpadu Modern • Islamic Boarding & Full Day School</p>
-                            <div class="mt-3 pt-3 border-t border-slate-100 flex justify-around text-xs">
-                                <div>
-                                    <span class="block font-bold text-navy-800 text-sm">820+</span>
-                                    <span class="text-slate-400">Siswa Aktif</span>
-                                </div>
-                                <div class="border-l border-slate-200"></div>
-                                <div>
-                                    <span class="block font-bold text-emerald-600 text-sm">98%</span>
-                                    <span class="text-slate-400">Lolos PTN/LN</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAR PROGRAM UNGGULAN (FLOATING WHITE CARD) -->
-        <section id="program-unggulan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16 relative z-20">
-            <div class="bg-white rounded-2xl sm:rounded-3xl shadow-card border border-slate-100 p-4 sm:p-6">
-                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-2">
-                    <button onclick="showProgramDetail('Program Tahfidz Al-Qur\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad dan metode talaqqi harian.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="book-open" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Program Tahfidz Al-Qur'an</span>
-                    </button>
-
-                    <button onclick="showProgramDetail('Young Researcher', 'Pembinaan riset ilmiah sejak dini untuk mempersiapkan siswa berkompetisi di ajang OPSI, MYRES, dan olimpiade sains internasional.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="flask-conical" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Young Researcher</span>
-                    </button>
-
-                    <button onclick="showProgramDetail('Overseas Edutrip', 'Program pertukaran pelajar dan kunjungan edukasi ke universitas & institusi Islam terkemuka di Malaysia, Singapura, Turki, dan Jepang.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="plane" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Overseas Edutrip</span>
-                    </button>
-
-                    <button onclick="showProgramDetail('Islamic Leadership', 'Latihan kepemimpinan berkarakter Islami melalui organisasi siswa, mukhayyam, dan manajemen proyek sosial kemasyarakatan.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="users-round" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Islamic Leadership</span>
-                    </button>
-
-                    <button onclick="showProgramDetail('Champions Mentorship (CMP)', 'Pendampingan intensif minat, bakat, serta persiapan olimpiade akademik dan non-akademik tingkat nasional maupun global.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Champions Mentorship (CMP)</span>
-                    </button>
-
-                    <button onclick="showProgramDetail('Nasional & Internasional', 'Integrasi Kurikulum Merdeka dengan standar kemampuan bahasa Arab & Inggris (TOEFL/IELTS Preparation).')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="globe" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Nasional & Internasional</span>
-                    </button>
-
-                    <button onclick="showProgramDetail('University Gate', 'Klinik konsultasi jurusan, pemetaan SNBP/SNBT, serta jalur masuk perguruan tinggi luar negeri (Timur Tengah, Asia, Eropa).')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="landmark" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">University Gate</span>
-                    </button>
-
-                    <button onclick="showProgramDetail('Scholarship Mentoring', 'Pendampingan khusus bagi siswa berprestasi dan penghafal Al-Qur\'an untuk meraih beasiswa penuh baik di sekolah maupun universitas.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
-                            <i data-lucide="award" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Scholarship Mentoring</span>
-                    </button>
-                </div>
-
-                <!-- Interactive Program Info Strip -->
-                <div id="program-detail-banner" class="hidden mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-4 bg-blue-50/60 px-4 py-3 rounded-xl fade-in">
-                    <div class="flex items-start gap-3">
-                        <i data-lucide="info" class="w-5 h-5 text-navy-800 shrink-0 mt-0.5"></i>
-                        <div>
-                            <h4 id="program-detail-title" class="text-sm font-bold text-navy-900"></h4>
-                            <p id="program-detail-desc" class="text-xs text-slate-600 mt-0.5"></p>
-                        </div>
-                    </div>
-                    <button onclick="document.getElementById('program-detail-banner').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- KONTEN BAWAH: BERITA & BANNER PPDB (GRID 2 KOLOM) -->
-        <main id="berita-terbaru" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex-1 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                
-                <!-- KOLOM KIRI (2/3 Lebar -> 8 Kolom): Berita & Kegiatan Terbaru -->
-                <div class="lg:col-span-8 flex flex-col">
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-lg bg-navy-800/10 text-navy-800 flex items-center justify-center">
-                                <i data-lucide="newspaper" class="w-4 h-4"></i>
-                            </div>
-                            <h2 class="font-display font-bold text-lg sm:text-xl text-navy-900">Berita & Kegiatan Terbaru</h2>
-                        </div>
-                        <a href="#" onclick="event.preventDefault(); showToast('Menampilkan seluruh arsip berita AHIS')" class="text-sm font-semibold text-navy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
-                            <span>Lihat Semua</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-
-                    <!-- 3 Kartu Berita Bergambar -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 flex-1">
-                        
-                        <!-- Berita 1 -->
-                        <article onclick="openNewsModal('Pelaksanaan Penilaian Akhir Semester', '30 Nov 2026', 'Seluruh siswa jenjang SMP dan SMA Islam Al-Hidayah mengikuti Penilaian Akhir Semester (PAS) Ganjil Tahun Pelajaran 2026/2027 berbasis CBT (Computer Based Test) dengan menjunjung tinggi nilai kejujuran dan integritas Islami.', 'berita-1.jpg')" 
-                                 class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-100 transition-all group cursor-pointer flex flex-col">
-                            <div class="h-36 overflow-hidden relative">
-                                <img src="berita-1.jpg" 
-                                     alt="Penilaian Akhir Semester"
-                                     onerror="this.src='https://placehold.co/600x400/13315C/FFFFFF?text=PAS+AHIS+2026'"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                <span class="absolute top-2.5 left-2.5 bg-navy-900/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Akademik</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-display font-bold text-sm text-slate-800 group-hover:text-navy-800 leading-snug line-clamp-2">
-                                    Pelaksanaan Asesmen Sumatif Akhir Semester
-                                </h3>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                    <span>30 Nov 2026</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Berita 2 -->
-                        <article onclick="openNewsModal('A-ILC: AHIS Islamic Leadership Camp', '25 Nov 2026', 'Kegiatan perkemahan kepemimpinan tahunan A-ILC (AHIS Islamic Leadership Camp) sukses digelar di kaki Gunung Pangrango. Para peserta dilatih ketangguhan fisik, kerjasama tim, qiyamul lail berjamaah, dan problem solving.', 'berita-2.jpg')" 
-                                 class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-100 transition-all group cursor-pointer flex flex-col">
-                            <div class="h-36 overflow-hidden relative">
-                                <img src="berita-2.jpg" 
-                                     alt="AHIS Islamic Leadership Camp"
-                                     onerror="this.src='https://placehold.co/600x400/0F294A/FFFFFF?text=A-ILC+Camp'"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                <span class="absolute top-2.5 left-2.5 bg-emerald-600/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Leadership</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-display font-bold text-sm text-slate-800 group-hover:text-navy-800 leading-snug line-clamp-2">
-                                    A-ILC: AHIS Islamic Leadership Camp
-                                </h3>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                    <span>25 Nov 2026</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Berita 3 -->
-                        <article onclick="openNewsModal('Tahfidz Camp 2026 Resmi Dibuka', '20 Nov 2026', 'Program karantina percepatan hafalan Al-Qur\'an (Tahfidz Camp 2026) resmi dibuka oleh Kepala Sekolah SMP-SMA Islam Al-Hidayah dengan target ziyadah 3 juz selama 14 hari.', 'berita-3.jpg')" 
-                                 class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-100 transition-all group cursor-pointer flex flex-col">
-                            <div class="h-36 overflow-hidden relative">
-                                <img src="berita-3.jpg" 
-                                     alt="Tahfidz Camp 2026"
-                                     onerror="this.src='https://placehold.co/600x400/13315C/F4B41A?text=Tahfidz+Camp+2026'"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                <span class="absolute top-2.5 left-2.5 bg-gold-500 text-navy-950 text-[10px] font-bold px-2.5 py-1 rounded-md">Literasi</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-display font-bold text-sm text-slate-800 group-hover:text-navy-800 leading-snug line-clamp-2">
-                                    10 Ragam Lomba Program Festival Literasi 2026 
-                                </h3>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                    <span>20 Nov 2026</span>
-                                </div>
-                            </div>
-                        </article>
-
-                    </div>
-                </div>
-
-                <!-- KOLOM KANAN (1/3 Lebar -> 4 Kolom): Banner PPDB / SPMB -->
-                <div class="lg:col-span-4 flex">
-                    <div class="w-full bg-gradient-to-br from-[#13315C] via-[#0F294A] to-[#0A1E38] rounded-2xl p-6 text-white relative overflow-hidden shadow-card flex flex-col justify-between">
-                        <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-blue-400/10 pointer-events-none"></div>
-                        <div class="absolute right-12 top-4 w-24 h-24 rounded-full bg-gold-500/10 pointer-events-none"></div>
-
-                        <div class="relative z-10 pr-24 sm:pr-28 lg:pr-20">
-                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/15 text-gold-400 px-2.5 py-1 rounded-md mb-2">
-                                Penerimaan Siswa Baru
-                            </span>
-                            <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight">
-                                PPDB / SPMB
-                            </h3>
-                            <p class="text-blue-200 text-xs sm:text-sm font-medium mt-0.5">
-                                Tahun Pelajaran 2027–2028
-                            </p>
-
-                            <div class="mt-4 space-y-2 text-xs text-slate-200">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="calendar" class="w-4 h-4 text-gold-400 shrink-0"></i>
-                                    <span>Pendaftaran Dibuka: <strong class="text-white">1 Jan – 31 Mar 2027</strong></span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-                                    <span>SMP & SMA Islam Al-Hidayah</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="relative z-10 mt-6">
-                            <button onclick="openModal('modal-ppdb')" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl inline-flex items-center gap-2 shadow-md transition-all cursor-pointer">
-                                <span>Daftar Sekarang</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-
-                        <!-- Foto Ilustrasi Siswa/Siswi Berseragam di Kanan Bawah -->
-                        <div class="absolute right-0 bottom-0 w-32 sm:w-36 h-44 pointer-events-none flex items-end justify-end">
-                            <img src="siswa-ppdb.png" 
-                                 alt="Siswa Siswi AHIS"
-                                 onerror="this.style.display='none'"
-                                 class="w-full h-full object-cover object-top rounded-tl-3xl opacity-90 border-t-2 border-l-2 border-white/20">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </main>
-
-        <!-- FOOTER PUBLIK RINGKAS -->
-        <footer id="footer-publik" class="bg-navy-950 text-slate-300 border-t border-white/10 mt-auto">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
-                    <span class="font-semibold text-white">SMP-SMA Islam Al-Hidayah (AHIS)</span>
-                    <span class="text-slate-500">|</span>
-                    <span>Jl. Pendidikan Islam No. 1, Indonesia</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <button onclick="switchView('admin')" class="text-gold-400 hover:underline font-medium flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                        <span>Portal Administrasi Internal</span>
-                    </button>
-                    <span class="text-slate-500">© 2026 AHIS. All rights reserved.</span>
-                </div>
-            </div>
-        </footer>
-    </div>
-
-
-    <!-- ===================================================================== -->
-    <!-- TAMPILAN 2: SISTEM ADMINISTRASI / BANK DATA (INTERNAL)                -->
-    <!-- ===================================================================== -->
-    <div id="view-admin" class="hidden min-h-screen flex bg-[#F4F6F9] fade-in">
-        
-        <!-- SIDEBAR KIRI (Biru Navy Gelap) -->
-        <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#13315C] to-[#0B1F3A] text-white flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0 shadow-xl">
-            
-            <!-- Header Sidebar Logo AHIS -->
+        <!-- SIDEBAR KHUSUS SISTEM INFORMASI SEKOLAH (PUBLIK) -->
+        <aside id="public-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#13315C] to-[#0B1F3A] text-white flex flex-col transition-transform duration-300 -translate-x-full shrink-0 shadow-2xl pt-9">
             <div class="h-20 px-5 flex items-center justify-between border-b border-white/10">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 shrink-0">
                         <img src="logo-ahis.png" alt="Logo AHIS" class="w-full h-full object-contain">
                     </div>
                     <div>
-                        <div class="font-display font-extrabold text-lg tracking-tight leading-none">AHIS</div>
-                        <div class="text-[11px] text-blue-200/80 mt-1">Sistem Administrasi Sekolah</div>
+                        <div class="font-display font-extrabold text-base tracking-tight leading-none">AHIS Publik</div>
+                        <div class="text-[11px] text-blue-200/80 mt-1">Menu Informasi Sekolah</div>
                     </div>
                 </div>
-                <button onclick="toggleAdminSidebar()" class="lg:hidden text-slate-300 hover:text-white">
+                <button onclick="togglePublicSidebar()" class="text-slate-300 hover:text-white cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- Menu Navigasi Vertikal -->
             <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto text-sm">
-                <button onclick="selectAdminMenu(this, 'Dashboard')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-500/25 text-white font-semibold border border-blue-400/20 shadow-sm transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="layout-dashboard" class="w-4 h-4 text-gold-400"></i>
-                        <span>Dashboard</span>
-                    </span>
+                <a href="#" onclick="closePublicSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-blue-500/25 text-white font-semibold border border-blue-400/20">
+                    <i data-lucide="home" class="w-4 h-4 text-gold-400"></i>
+                    <span>Beranda</span>
+                </a>
+                <button onclick="closePublicSidebar(); openModal('modal-profil')" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
+                    <i data-lucide="school" class="w-4 h-4 text-blue-300"></i>
+                    <span>Profil Sekolah</span>
                 </button>
-
-                <button onclick="selectAdminMenu(this, 'Bank Data Sekolah')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="folder-archive" class="w-4 h-4 text-blue-300"></i>
-                        <span>Bank Data</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+                <a href="#program-unggulan" onclick="closePublicSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-blue-300"></i>
+                    <span>Program Unggulan</span>
+                </a>
+                <a href="#berita-terbaru" onclick="closePublicSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all">
+                    <i data-lucide="newspaper" class="w-4 h-4 text-blue-300"></i>
+                    <span>Berita & Kegiatan</span>
+                </a>
+                <a href="#berita-terbaru" onclick="closePublicSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all">
+                    <i data-lucide="images" class="w-4 h-4 text-blue-300"></i>
+                    <span>Galeri Kampus</span>
+                </a>
+                <button onclick="closePublicSidebar(); openModal('modal-ppdb')" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gold-400 hover:bg-white/10 font-semibold transition-all cursor-pointer">
+                    <i data-lucide="user-plus" class="w-4 h-4 text-gold-400"></i>
+                    <span>PPDB / SPMB 2027–2028</span>
                 </button>
-
-                <button onclick="selectAdminMenu(this, 'Administrasi Umum')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-blue-300"></i>
-                        <span>Administrasi</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
-                </button>
-
-                <button onclick="selectAdminMenu(this, 'Data Kesiswaan (820 Siswa)')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="users" class="w-4 h-4 text-blue-300"></i>
-                        <span>Kesiswaan</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
-                </button>
-
-                <button onclick="selectAdminMenu(this, 'Kurikulum & Akademik')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-300"></i>
-                        <span>Akademik</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
-                </button>
-
-                <button onclick="selectAdminMenu(this, 'Data Guru & Kepegawaian')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="briefcase" class="w-4 h-4 text-blue-300"></i>
-                        <span>Kepegawaian</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
-                </button>
-
-                <button onclick="selectAdminMenu(this, 'Laporan & Rekapitulasi')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-300"></i>
-                        <span>Laporan</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
-                </button>
-
-                <button onclick="selectAdminMenu(this, 'Pengaturan Sistem')" class="admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer">
-                    <span class="flex items-center gap-3">
-                        <i data-lucide="settings" class="w-4 h-4 text-blue-300"></i>
-                        <span>Pengaturan</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
-                </button>
+                <a href="#footer-publik" onclick="closePublicSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-blue-300"></i>
+                    <span>Kontak & Lokasi</span>
+                </a>
             </nav>
 
-            <!-- Tombol Kembali ke Website Publik di Bagian Bawah Sidebar -->
             <div class="p-4 border-t border-white/10">
-                <button onclick="switchView('public')" class="w-full bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-semibold text-xs py-3 px-3.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer">
-                    <i data-lucide="globe" class="w-4 h-4"></i>
-                    <span>Kembali ke Website Publik</span>
-                </button>
+                <a href="admin.html" class="w-full bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-semibold text-xs py-3 px-3.5 rounded-xl flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Masuk Sistem Administrasi</span>
+                </a>
             </div>
         </aside>
 
-        <!-- Overlay Backdrop Mobile Sidebar -->
-        <div id="admin-sidebar-backdrop" onclick="toggleAdminSidebar()" class="hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden"></div>
+        <!-- BACKDROP SIDEBAR PUBLIK -->
+        <div id="public-sidebar-backdrop" onclick="togglePublicSidebar()" class="hidden fixed inset-0 bg-slate-900/50 z-30"></div>
 
-        <!-- MAIN CONTENT INTERNAL -->
+        <!-- KONTEN UTAMA PUBLIK -->
         <div class="flex-1 flex flex-col min-w-0">
-            
-            <!-- TOP HEADER BAR -->
-            <header class="h-20 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-[33px] sm:top-[31px] z-20">
-                <div class="flex items-center gap-3.5">
-                    <button onclick="toggleAdminSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
-                    </button>
-                    <h1 id="admin-page-title" class="font-display font-bold text-lg sm:text-xl text-slate-800">
-                        Dashboard
-                    </h1>
-                </div>
 
-                <!-- Notifikasi & Profil Admin -->
-                <div class="flex items-center gap-3 sm:gap-5">
-                    <button onclick="showToast('3 file baru diunggah oleh Tim Kurikulum hari ini')" class="relative p-2.5 rounded-full text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
-                        <i data-lucide="bell" class="w-5 h-5"></i>
-                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
-                    </button>
+            <!-- NAVBAR ATAS PUBLIK -->
+            <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-[33px] sm:top-[31px] z-30 shadow-sm">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-between h-20">
 
-                    <div class="h-7 w-[1px] bg-slate-200 hidden sm:block"></div>
-
-                    <div class="relative">
-                        <button onclick="toggleDropdown('admin-user-menu')" class="flex items-center gap-3 text-left hover:bg-slate-50 p-1.5 rounded-xl transition-colors cursor-pointer">
-                            <div class="w-9 h-9 rounded-full bg-navy-800 text-white font-bold text-sm flex items-center justify-center shrink-0">
-                                NS
-                            </div>
-                            <div class="hidden sm:block">
-                                <div class="text-sm font-bold text-slate-800 leading-tight">Nurdin Surahman</div>
-                                <div class="text-[11px] text-slate-500">Administrator</div>
-                            </div>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
-                        </button>
-
-                        <div id="admin-user-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-card border border-slate-200/80 py-1.5 z-50 fade-in">
-                            <div class="px-4 py-2 border-b border-slate-100 sm:hidden">
-                                <div class="text-xs font-bold text-slate-800">Nurdin Surahman</div>
-                                <div class="text-[11px] text-slate-500">Administrator</div>
-                            </div>
-                            <button onclick="showToast('Profil Administrator: Nurdin Surahman (Super Admin)')" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2">
-                                <i data-lucide="user-cog" class="w-4 h-4 text-slate-400"></i>
-                                <span>Pengaturan Akun</span>
+                        <!-- Tombol Buka Sidebar Publik + Logo AHIS -->
+                        <div class="flex items-center gap-3">
+                            <button onclick="togglePublicSidebar()" title="Buka Sidebar Informasi Publik" class="w-10 h-10 rounded-xl border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors cursor-pointer">
+                                <i data-lucide="panel-left" class="w-5 h-5"></i>
                             </button>
-                            <button onclick="switchView('public')" class="w-full text-left px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2">
-                                <i data-lucide="log-out" class="w-4 h-4"></i>
-                                <span>Logout ke Website Publik</span>
+
+                            <a href="#" onclick="event.preventDefault(); showToast('Beranda SMP-SMA Islam Al-Hidayah (AHIS)')" class="flex items-center gap-3 group">
+                                <div class="w-12 h-12 shrink-0 relative flex items-center justify-center">
+                                    <img src="logo-ahis.png" alt="Logo SMP-SMA Islam Al-Hidayah" class="w-full h-full object-contain group-hover:scale-105 transition-transform">
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-display font-extrabold text-navy-900 text-base sm:text-lg leading-tight tracking-tight">
+                                        SMP-SMA Islam<br class="hidden xs:inline"> Al-Hidayah
+                                    </span>
+                                    <span class="text-[11px] font-medium text-slate-500 tracking-wide">
+                                        Islamic School for Future Leaders
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Menu Navigasi Desktop -->
+                        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                            <a href="#" onclick="event.preventDefault()" class="text-navy-800 font-semibold border-b-2 border-navy-800 py-7">Beranda</a>
+                            <div class="relative group py-7 cursor-pointer flex items-center gap-1 hover:text-navy-800 transition-colors">
+                                <span>Profil</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                                <div class="hidden group-hover:block absolute top-full left-0 w-48 bg-white rounded-xl shadow-card border border-slate-100 py-2 text-slate-700">
+                                    <a href="#" onclick="event.preventDefault(); openModal('modal-profil')" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Visi & Misi AHIS</a>
+                                    <a href="#" onclick="event.preventDefault(); openModal('modal-profil')" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Sambutan Pimpinan</a>
+                                    <a href="#" onclick="event.preventDefault(); openModal('modal-profil')" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Fasilitas Kampus</a>
+                                </div>
+                            </div>
+                            <div class="relative group py-7 cursor-pointer flex items-center gap-1 hover:text-navy-800 transition-colors">
+                                <span>Program</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                                <div class="hidden group-hover:block absolute top-full left-0 w-56 bg-white rounded-xl shadow-card border border-slate-100 py-2 text-slate-700">
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Tahfidz Al-Qur'an</a>
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Young Researcher</a>
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Overseas Edutrip</a>
+                                    <a href="#program-unggulan" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-800">Islamic Leadership</a>
+                                </div>
+                            </div>
+                            <a href="#" onclick="event.preventDefault(); openModal('modal-ppdb')" class="hover:text-navy-800 transition-colors">PPDB/SPMB</a>
+                            <a href="#berita-terbaru" class="hover:text-navy-800 transition-colors">Berita</a>
+                            <a href="#berita-terbaru" class="hover:text-navy-800 transition-colors">Galeri</a>
+                            <a href="#footer-publik" class="hover:text-navy-800 transition-colors">Kontak</a>
+                        </nav>
+
+                        <!-- Action Kanan: Search & Login Dropdown -->
+                        <div class="flex items-center gap-2.5 sm:gap-3">
+                            <button onclick="openModal('modal-search-publik')" title="Cari Informasi" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 flex items-center justify-center transition-colors cursor-pointer">
+                                <i data-lucide="search" class="w-4 h-4"></i>
                             </button>
+
+                            <div class="relative" id="login-dropdown-container">
+                                <button onclick="toggleDropdown('login-dropdown-menu')" class="bg-navy-800 hover:bg-navy-900 text-white font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 shadow-sm transition-all cursor-pointer">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                    <span>Login</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-300"></i>
+                                </button>
+
+                                <div id="login-dropdown-menu" class="hidden absolute right-0 mt-2.5 w-72 bg-white rounded-2xl shadow-card border border-slate-200/80 p-2 z-50 fade-in">
+                                    <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                        Pilih Portal Akses
+                                    </div>
+                                    <a href="admin.html" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-blue-50/80 transition-colors group">
+                                        <div class="w-9 h-9 rounded-lg bg-navy-800/10 text-navy-800 flex items-center justify-center shrink-0 group-hover:bg-navy-800 group-hover:text-white transition-colors">
+                                            <i data-lucide="monitor" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-bold text-slate-800 group-hover:text-navy-900">Login Administrasi</div>
+                                            <div class="text-xs text-slate-500">(Internal Sekolah & Bank Data)</div>
+                                        </div>
+                                    </a>
+                                    <div class="my-1 border-t border-slate-100"></div>
+                                    <button onclick="openModal('modal-login-guru')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-amber-50/80 transition-colors group cursor-pointer">
+                                        <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-600 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                                            <i data-lucide="users" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-bold text-slate-800 group-hover:text-navy-900">Login Guru & Karyawan</div>
+                                            <div class="text-xs text-slate-500">(e-Learning / Resource)</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </header>
 
-            <!-- BODY DASHBOARD -->
-            <main class="p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
-                
-                <!-- 1. WELCOME BANNER -->
-                <section class="bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-slate-100 relative overflow-hidden flex items-center justify-between">
-                    <div class="relative z-10 max-w-xl">
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">
-                            Selamat Datang, Nurdin Surahman 👋
-                        </h2>
-                        <p class="text-slate-500 text-xs sm:text-sm mt-1">
-                            Sistem Administrasi SMP-SMA Islam Al-Hidayah (AHIS)
-                        </p>
-                    </div>
-                    <div class="hidden md:block absolute right-0 top-0 bottom-0 w-80 pointer-events-none opacity-35">
-                        <img src="gedung-sekolah.jpg" 
-                             alt="Siluet Gedung AHIS"
-                             onerror="this.style.display='none'"
-                             class="w-full h-full object-cover object-center">
-                        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent"></div>
-                    </div>
-                </section>
+            <!-- HERO SECTION -->
+            <section class="relative bg-navy-900 overflow-hidden pb-24 sm:pb-28">
+                <div class="absolute inset-0 z-0">
+                    <img src="gedung-sekolah.jpg"
+                         alt="Gedung SMP-SMA Islam Al-Hidayah"
+                         onerror="this.src='https://placehold.co/1920x800/13315C/FFFFFF?text=Kampus+SMP-SMA+Islam+Al-Hidayah'"
+                         class="w-full h-full object-cover object-right opacity-85">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#0F294A] via-[#13315C]/95 to-[#13315C]/30"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F294A]/70 via-transparent to-transparent"></div>
+                </div>
 
-                <!-- 2. 4 KARTU STATISTIK (KPI CARDS) -->
-                <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
-                    
-                    <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 flex items-center gap-4 hover:shadow-card transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="folder-open" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-medium text-slate-500">Bank Data</div>
-                            <div id="kpi-total-files" class="font-display font-extrabold text-xl text-slate-800 mt-0.5">1.248 File</div>
-                            <div id="kpi-folder-count" class="text-[11px] text-slate-400 mt-0.5">0 Folder Baru</div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 flex items-center gap-4 hover:shadow-card transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="users" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-medium text-slate-500">Data Siswa</div>
-                            <div id="kpi-total-students" class="font-display font-extrabold text-xl text-slate-800 mt-0.5">820 Siswa</div>
-                            <div id="kpi-ppdb-count" class="text-[11px] text-emerald-600 font-medium mt-0.5">0 Pendaftar PPDB Baru</div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 flex items-center gap-4 hover:shadow-card transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="user-check" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-medium text-slate-500">Data Guru & Staf</div>
-                            <div class="font-display font-extrabold text-xl text-slate-800 mt-0.5">67 Orang</div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 flex items-center gap-4 hover:shadow-card transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="file-text" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-medium text-slate-500">Dokumen Sekolah</div>
-                            <div class="font-display font-extrabold text-xl text-slate-800 mt-0.5">324 Dokumen</div>
-                        </div>
-                    </div>
-
-                </section>
-
-                <!-- 3. KONTEN BAWAH DASHBOARD (GRID 3 BAGIAN: 50% | 25% | 25%) -->
-                <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                    
-                    <!-- BAGIAN 1: BANK DATA TERBARU (~50% -> 6 Kolom) -->
-                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">Bank Data Terbaru</h3>
-                            <div class="flex items-center gap-3">
-                                <div class="relative">
-                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                                    <input type="text" id="bank-data-search" onkeyup="filterBankData()" placeholder="Cari file..." class="text-xs pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:border-navy-800 w-36 sm:w-44">
-                                </div>
-                                <a href="#" onclick="event.preventDefault(); showToast('Menampilkan seluruh 1.248 arsip Bank Data')" class="text-xs font-semibold text-navy-800 hover:underline flex items-center gap-1 whitespace-nowrap">
-                                    <span>Lihat Semua</span>
-                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                                </a>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-gold-400 text-xs font-semibold tracking-wide">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>Terakreditasi A • Kurikulum Nasional & Kepesantrenan Modern</span>
                             </div>
-                        </div>
 
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                                        <th class="pb-3">Nama File</th>
-                                        <th class="pb-3">Ukuran</th>
-                                        <th class="pb-3">Diunggah</th>
-                                        <th class="pb-3 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bank-data-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-                            </table>
-                        </div>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-white leading-[1.15] tracking-tight">
+                                SMP-SMA Islam<br>Al-Hidayah (AHIS)
+                            </h1>
 
-                        <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-slate-50/80 rounded-xl p-3.5 border border-slate-100">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                                        <i data-lucide="folder" class="w-3.5 h-3.5 text-amber-500"></i>
-                                        Folder Bank Data
+                            <p class="text-slate-200 text-base sm:text-lg lg:text-xl max-w-xl leading-relaxed font-normal">
+                                Membentuk Generasi Muslim yang Berilmu, Berkarakter, dan Berdaya Saing Global.
+                            </p>
+
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button onclick="openModal('modal-ppdb')" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-gold-500/20 flex items-center gap-3 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                                    <div class="text-left leading-tight">
+                                        <div class="text-sm sm:text-base font-extrabold">PPDB / SPMB</div>
+                                        <div class="text-[11px] font-semibold opacity-90">Tahun Pelajaran 2027–2028</div>
+                                    </div>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+
+                                <button onclick="openModal('modal-profil')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/40 font-semibold px-6 py-4 rounded-xl flex items-center gap-2.5 transition-all cursor-pointer">
+                                    <span class="w-6 h-6 rounded-full border border-white/70 flex items-center justify-center">
+                                        <i data-lucide="play" class="w-3 h-3 fill-white ml-0.5"></i>
                                     </span>
-                                    <span id="folder-badge-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">0 folder</span>
-                                </div>
-                                <div id="folders-list-container" class="space-y-1.5 text-xs text-slate-600">
-                                    <p class="text-[11px] text-slate-400">Belum ada folder baru dibuat.</p>
-                                </div>
+                                    <span>Profil Sekolah</span>
+                                </button>
                             </div>
+                        </div>
 
-                            <div class="bg-slate-50/80 rounded-xl p-3.5 border border-slate-100">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                                        <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-600"></i>
-                                        Pendaftar PPDB Masuk
-                                    </span>
-                                    <span id="ppdb-badge-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0 pendaftar</span>
+                        <div class="hidden lg:flex lg:col-span-5 justify-end">
+                            <div class="bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-2xl border border-white/40 max-w-xs text-center transform translate-y-4">
+                                <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-navy-800/10 flex items-center justify-center text-navy-800">
+                                    <i data-lucide="building-2" class="w-6 h-6"></i>
                                 </div>
-                                <div id="ppdb-list-container" class="space-y-1.5 text-xs text-slate-600 max-h-28 overflow-y-auto">
-                                    <p class="text-[11px] text-slate-400">Belum ada pendaftaran PPDB baru.</p>
+                                <h3 class="font-display font-extrabold text-navy-900 text-base">SMP-SMA Islam Al-Hidayah</h3>
+                                <p class="text-xs text-slate-500 mt-1">Kampus Terpadu Modern • Islamic Boarding & Full Day School</p>
+                                <div class="mt-3 pt-3 border-t border-slate-100 flex justify-around text-xs">
+                                    <div>
+                                        <span id="hero-student-count" class="block font-bold text-navy-800 text-sm">820+</span>
+                                        <span class="text-slate-400">Siswa Aktif</span>
+                                    </div>
+                                    <div class="border-l border-slate-200"></div>
+                                    <div>
+                                        <span class="block font-bold text-emerald-600 text-sm">98%</span>
+                                        <span class="text-slate-400">Lolos PTN/LN</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
 
-                    <!-- BAGIAN 2: PENGGUNAAN PENYIMPANAN (~25% -> 3 Kolom) -->
-                    <div class="lg:col-span-3 bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100 flex flex-col justify-between h-full">
-                        <div>
-                            <h3 class="font-display font-bold text-base text-slate-800">Penggunaan Penyimpanan</h3>
-                            <p class="text-xs text-slate-400 mt-0.5">Cloud Server Internal AHIS</p>
+            <!-- BAR PROGRAM UNGGULAN -->
+            <section id="program-unggulan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16 relative z-20">
+                <div class="bg-white rounded-2xl sm:rounded-3xl shadow-card border border-slate-100 p-4 sm:p-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-2">
+                        <button onclick="showProgramDetail('Program Tahfidz Al-Qur\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad dan metode talaqqi harian.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Program Tahfidz Al-Qur'an</span>
+                        </button>
+
+                        <button onclick="showProgramDetail('Young Researcher', 'Pembinaan riset ilmiah sejak dini untuk mempersiapkan siswa berkompetisi di ajang OPSI, MYRES, dan olimpiade sains internasional.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Young Researcher</span>
+                        </button>
+
+                        <button onclick="showProgramDetail('Overseas Edutrip', 'Program pertukaran pelajar dan kunjungan edukasi ke universitas & institusi Islam terkemuka di Malaysia, Singapura, Turki, dan Jepang.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="plane" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Overseas Edutrip</span>
+                        </button>
+
+                        <button onclick="showProgramDetail('Islamic Leadership', 'Latihan kepemimpinan berkarakter Islami melalui organisasi siswa, mukhayyam, dan manajemen proyek sosial kemasyarakatan.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="users-round" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Islamic Leadership</span>
+                        </button>
+
+                        <button onclick="showProgramDetail('Champions Mentorship (CMP)', 'Pendampingan intensif minat, bakat, serta persiapan olimpiade akademik dan non-akademik tingkat nasional maupun global.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Champions Mentorship (CMP)</span>
+                        </button>
+
+                        <button onclick="showProgramDetail('Nasional & Internasional', 'Integrasi Kurikulum Merdeka dengan standar kemampuan bahasa Arab & Inggris (TOEFL/IELTS Preparation).')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Nasional & Internasional</span>
+                        </button>
+
+                        <button onclick="showProgramDetail('University Gate', 'Klinik konsultasi jurusan, pemetaan SNBP/SNBT, serta jalur masuk perguruan tinggi luar negeri (Timur Tengah, Asia, Eropa).')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="landmark" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">University Gate</span>
+                        </button>
+
+                        <button onclick="showProgramDetail('Scholarship Mentoring', 'Pendampingan khusus bagi siswa berprestasi dan penghafal Al-Qur\'an untuk meraih beasiswa penuh baik di sekolah maupun universitas.')" class="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-blue-50/70 transition-all cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 group-hover:text-navy-900 leading-snug">Scholarship Mentoring</span>
+                        </button>
+                    </div>
+
+                    <div id="program-detail-banner" class="hidden mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-4 bg-blue-50/60 px-4 py-3 rounded-xl fade-in">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="info" class="w-5 h-5 text-navy-800 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 id="program-detail-title" class="text-sm font-bold text-navy-900"></h4>
+                                <p id="program-detail-desc" class="text-xs text-slate-600 mt-0.5"></p>
+                            </div>
+                        </div>
+                        <button onclick="document.getElementById('program-detail-banner').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BERITA & BANNER PPDB -->
+            <main id="berita-terbaru" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex-1 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                    <div class="lg:col-span-8 flex flex-col">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-navy-800/10 text-navy-800 flex items-center justify-center">
+                                    <i data-lucide="newspaper" class="w-4 h-4"></i>
+                                </div>
+                                <h2 class="font-display font-bold text-lg sm:text-xl text-navy-900">Berita & Kegiatan Terbaru</h2>
+                            </div>
+                            <a href="#" onclick="event.preventDefault(); showToast('Menampilkan seluruh arsip berita AHIS')" class="text-sm font-semibold text-navy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
+                                <span>Lihat Semua</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
                         </div>
 
-                        <div class="my-6 flex flex-col items-center text-center">
-                            <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3 relative">
-                                <i data-lucide="cloud" class="w-8 h-8"></i>
-                                <i data-lucide="arrow-up" class="w-3.5 h-3.5 absolute mt-1 text-blue-700 font-bold"></i>
-                            </div>
-                            <div class="text-sm font-bold text-slate-800">
-                                <span id="storage-used-text">24,6 GB</span> <span class="font-normal text-slate-500">/ 50 GB (<span id="storage-percent-text">49%</span>)</span>
-                            </div>
-                            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mt-3">
-                                <div id="storage-progress-bar" class="bg-gradient-to-r from-blue-600 to-navy-800 h-full rounded-full transition-all duration-500" style="width: 49%"></div>
-                            </div>
-                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 flex-1">
+                            <!-- Berita 1 -->
+                            <article onclick="openNewsModal('Pelaksanaan Asesmen Sumatif Akhir Semester', '30 Nov 2026', 'Seluruh siswa jenjang SMP dan SMA Islam Al-Hidayah mengikuti Asesmen Sumatif Akhir Semester (ASAS) Ganjil Tahun Pelajaran 2026/2027 berbasis CBT (Computer Based Test) dengan menjunjung tinggi nilai kejujuran dan integritas Islami.', 'berita-1.jpg')"
+                                     class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-100 transition-all group cursor-pointer flex flex-col">
+                                <div class="h-36 overflow-hidden relative">
+                                    <img src="berita-1.jpg"
+                                         alt="Asesmen Sumatif Akhir Semester"
+                                         onerror="this.src='https://placehold.co/600x400/13315C/FFFFFF?text=ASAS+AHIS+2026'"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <span class="absolute top-2.5 left-2.5 bg-navy-900/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Akademik</span>
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <h3 class="font-display font-bold text-sm text-slate-800 group-hover:text-navy-800 leading-snug line-clamp-2">
+                                        Pelaksanaan Asesmen Sumatif Akhir Semester
+                                    </h3>
+                                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                        <span>30 Nov 2026</span>
+                                    </div>
+                                </div>
+                            </article>
 
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                            <span>Sisa Kapasitas: <strong id="storage-free-text" class="text-slate-700">25,4 GB</strong></span>
-                            <span class="text-emerald-600 font-semibold">● Aman</span>
+                            <!-- Berita 2 -->
+                            <article onclick="openNewsModal('A-ILC: AHIS Islamic Leadership Camp', '25 Nov 2026', 'Kegiatan perkemahan kepemimpinan tahunan A-ILC (AHIS Islamic Leadership Camp) sukses digelar di kaki Gunung Pangrango. Para peserta dilatih ketangguhan fisik, kerjasama tim, qiyamul lail berjamaah, dan problem solving.', 'berita-2.jpg')"
+                                     class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-100 transition-all group cursor-pointer flex flex-col">
+                                <div class="h-36 overflow-hidden relative">
+                                    <img src="berita-2.jpg"
+                                         alt="AHIS Islamic Leadership Camp"
+                                         onerror="this.src='https://placehold.co/600x400/0F294A/FFFFFF?text=A-ILC+Camp'"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <span class="absolute top-2.5 left-2.5 bg-emerald-600/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Leadership</span>
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <h3 class="font-display font-bold text-sm text-slate-800 group-hover:text-navy-800 leading-snug line-clamp-2">
+                                        A-ILC: AHIS Islamic Leadership Camp
+                                    </h3>
+                                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                        <span>25 Nov 2026</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Berita 3 -->
+                            <article onclick="openNewsModal('10 Ragam Lomba Program Festival Literasi 2026', '20 Nov 2026', 'Festival Literasi 2026 SMP-SMA Islam Al-Hidayah menghadirkan 10 cabang lomba seperti pidato bahasa Arab & Inggris, menulis resensi, debat ilmiah, serta pameran karya tulis siswa.', 'berita-3.jpg')"
+                                     class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-100 transition-all group cursor-pointer flex flex-col">
+                                <div class="h-36 overflow-hidden relative">
+                                    <img src="berita-3.jpg"
+                                         alt="Festival Literasi 2026"
+                                         onerror="this.src='https://placehold.co/600x400/13315C/F4B41A?text=Festival+Literasi+2026'"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <span class="absolute top-2.5 left-2.5 bg-gold-500 text-navy-950 text-[10px] font-bold px-2.5 py-1 rounded-md">Literasi</span>
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <h3 class="font-display font-bold text-sm text-slate-800 group-hover:text-navy-800 leading-snug line-clamp-2">
+                                        10 Ragam Lomba Program Festival Literasi 2026
+                                    </h3>
+                                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                        <span>20 Nov 2026</span>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     </div>
 
-                    <!-- BAGIAN 3: AKSI CEPAT (~25% -> 3 Kolom) -->
-                    <div class="lg:col-span-3 bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100 flex flex-col justify-between h-full">
-                        <div>
-                            <h3 class="font-display font-bold text-base text-slate-800 mb-4">Aksi Cepat</h3>
-                            <div class="grid grid-cols-2 gap-3">
-                                <button onclick="openModal('modal-upload-file')" class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-purple-50 hover:border-purple-200 transition-all group cursor-pointer text-center">
-                                    <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-600 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center transition-colors">
-                                        <i data-lucide="upload" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="text-xs font-semibold text-slate-700 group-hover:text-purple-900">Upload File</span>
-                                </button>
+                    <!-- Banner PPDB -->
+                    <div class="lg:col-span-4 flex">
+                        <div class="w-full bg-gradient-to-br from-[#13315C] via-[#0F294A] to-[#0A1E38] rounded-2xl p-6 text-white relative overflow-hidden shadow-card flex flex-col justify-between">
+                            <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-blue-400/10 pointer-events-none"></div>
+                            <div class="absolute right-12 top-4 w-24 h-24 rounded-full bg-gold-500/10 pointer-events-none"></div>
 
-                                <button onclick="openModal('modal-buat-folder')" class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-amber-50 hover:border-amber-200 transition-all group cursor-pointer text-center">
-                                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-colors">
-                                        <i data-lucide="folder-plus" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="text-xs font-semibold text-slate-700 group-hover:text-amber-900">Buat Folder</span>
-                                </button>
+                            <div class="relative z-10 pr-24 sm:pr-28 lg:pr-20">
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/15 text-gold-400 px-2.5 py-1 rounded-md mb-2">
+                                    Penerimaan Siswa Baru
+                                </span>
+                                <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight">
+                                    PPDB / SPMB
+                                </h3>
+                                <p class="text-blue-200 text-xs sm:text-sm font-medium mt-0.5">
+                                    Tahun Pelajaran 2027–2028
+                                </p>
 
-                                <button onclick="showToast('Membuka Manajemen Hak Akses Guru & Staf (67 Akun Aktif)')" class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-blue-50 hover:border-blue-200 transition-all group cursor-pointer text-center">
-                                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-colors">
-                                        <i data-lucide="users" class="w-4 h-4"></i>
+                                <div class="mt-4 space-y-2 text-xs text-slate-200">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                                        <span>Pendaftaran Dibuka: <strong class="text-white">1 Jan – 31 Mar 2027</strong></span>
                                     </div>
-                                    <span class="text-xs font-semibold text-slate-700 group-hover:text-blue-900">Kelola Pengguna</span>
-                                </button>
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                        <span>SMP & SMA Islam Al-Hidayah</span>
+                                    </div>
+                                </div>
+                            </div>
 
-                                <button onclick="showToast('Mengunduh Rekapitulasi Administrasi & Bank Data Bulanan (.xlsx)')" class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-200 transition-all group cursor-pointer text-center">
-                                    <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition-colors">
-                                        <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="text-xs font-semibold text-slate-700 group-hover:text-indigo-900">Laporan</span>
+                            <div class="relative z-10 mt-6">
+                                <button onclick="openModal('modal-ppdb')" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl inline-flex items-center gap-2 shadow-md transition-all cursor-pointer">
+                                    <span>Daftar Sekarang</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                        </div>
 
-                        <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 text-center">
-                            Sinkronisasi otomatis dengan Portal e-Learning Guru
+                            <div class="absolute right-0 bottom-0 w-32 sm:w-36 h-44 pointer-events-none flex items-end justify-end">
+                                <img src="siswa-ppdb.png"
+                                     alt="Siswa Siswi AHIS"
+                                     onerror="this.style.display='none'"
+                                     class="w-full h-full object-cover object-top rounded-tl-3xl opacity-90 border-t-2 border-l-2 border-white/20">
+                            </div>
                         </div>
                     </div>
 
-                </section>
+                </div>
             </main>
+
+            <!-- FOOTER PUBLIK -->
+            <footer id="footer-publik" class="bg-navy-950 text-slate-300 border-t border-white/10 mt-auto">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                        <span class="font-semibold text-white">SMP-SMA Islam Al-Hidayah (AHIS)</span>
+                        <span class="text-slate-500">|</span>
+                        <span>Jl. Pendidikan Islam No. 1, Indonesia</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="admin.html" class="text-gold-400 hover:underline font-medium flex items-center gap-1">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span>Portal Administrasi Internal</span>
+                        </a>
+                        <span class="text-slate-500">© 2026 AHIS. All rights reserved.</span>
+                    </div>
+                </div>
+            </footer>
         </div>
     </div>
 
-
-    <!-- ===================================================================== -->
-    <!-- MODALS INTERAKTIF                                                     -->
-    <!-- ===================================================================== -->
-
-    <!-- Modal 1: Formulir PPDB / SPMB 2027-2028 -->
+    <!-- MODALS PUBLIK -->
     <div id="modal-ppdb" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl fade-in">
             <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
@@ -892,9 +562,7 @@
                     <h3 class="font-display font-bold text-lg">Formulir Pendaftaran PPDB / SPMB</h3>
                     <p class="text-xs text-gold-400">Tahun Pelajaran 2027–2028 • SMP & SMA Islam Al-Hidayah</p>
                 </div>
-                <button onclick="closeModal('modal-ppdb')" class="text-slate-300 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+                <button onclick="closeModal('modal-ppdb')" class="text-slate-300 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form onsubmit="submitPPDB(event)" class="p-6 space-y-4 text-sm">
                 <div>
@@ -927,19 +595,18 @@
                     </div>
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('modal-ppdb')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-medium hover:bg-slate-50">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold shadow-sm">Kirim Pendaftaran</button>
+                    <button type="button" onclick="closeModal('modal-ppdb')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold shadow-sm cursor-pointer">Kirim Pendaftaran</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal 2: Profil Sekolah -->
     <div id="modal-profil" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl fade-in">
             <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
                 <h3 class="font-display font-bold text-lg">Profil SMP-SMA Islam Al-Hidayah</h3>
-                <button onclick="closeModal('modal-profil')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeModal('modal-profil')" class="text-slate-300 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="p-6 space-y-4 text-sm text-slate-600 leading-relaxed">
                 <p><strong class="text-navy-900">SMP-SMA Islam Al-Hidayah (AHIS)</strong> adalah lembaga pendidikan Islam modern yang memadukan penguasaan ilmu pengetahuan & teknologi dengan pembinaan karakter Qur'ani serta kepemimpinan global.</p>
@@ -948,13 +615,12 @@
                     <p class="text-xs text-slate-700 italic">"Menjadi sekolah Islam unggulan yang melahirkan pemimpin masa depan berakhlak mulia, hafizh Al-Qur'an, dan kompetitif di tingkat global."</p>
                 </div>
                 <div class="flex justify-end">
-                    <button onclick="closeModal('modal-profil')" class="px-5 py-2 rounded-xl bg-navy-800 text-white font-semibold text-xs">Tutup</button>
+                    <button onclick="closeModal('modal-profil')" class="px-5 py-2 rounded-xl bg-navy-800 text-white font-semibold text-xs cursor-pointer">Tutup</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal 3: Login Guru & Karyawan -->
     <div id="modal-login-guru" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl fade-in">
             <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
@@ -962,9 +628,9 @@
                     <h3 class="font-display font-bold text-base">Login Guru & Karyawan</h3>
                     <p class="text-xs text-blue-200">Portal e-Learning & Resource Bank Data</p>
                 </div>
-                <button onclick="closeModal('modal-login-guru')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeModal('modal-login-guru')" class="text-slate-300 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form onsubmit="event.preventDefault(); closeModal('modal-login-guru'); switchView('admin');" class="p-6 space-y-4 text-sm">
+            <form onsubmit="event.preventDefault(); window.location.href='admin.html';" class="p-6 space-y-4 text-sm">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">NIP / Email Sekolah</label>
                     <input type="text" value="nurdin.surahman@ahis.sch.id" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-800">
@@ -973,14 +639,13 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi</label>
                     <input type="password" value="••••••••••" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-800">
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold shadow-sm transition-colors">
-                    Masuk ke Dashboard Internal
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold shadow-sm transition-colors cursor-pointer">
+                    Masuk ke Sistem Administrasi
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Modal 4: Detail Berita -->
     <div id="modal-news" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl fade-in">
             <img id="news-modal-img" src="" alt="Berita" class="w-full h-48 object-cover">
@@ -992,86 +657,30 @@
                 <h3 id="news-modal-title" class="font-display font-bold text-lg text-navy-900"></h3>
                 <p id="news-modal-body" class="text-sm text-slate-600 leading-relaxed"></p>
                 <div class="pt-3 flex justify-end">
-                    <button onclick="closeModal('modal-news')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Tutup Berita</button>
+                    <button onclick="closeModal('modal-news')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs cursor-pointer">Tutup Berita</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal 5: Upload File ke Bank Data -->
-    <div id="modal-upload-file" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl fade-in">
-            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
-                <h3 class="font-display font-bold text-base">Upload File ke Bank Data</h3>
-                <button onclick="closeModal('modal-upload-file')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form onsubmit="handleUploadFile(event)" class="p-6 space-y-4 text-sm">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Dokumen / File</label>
-                    <input type="text" id="upload-filename" required placeholder="Contoh: Silabus Tahfidz SMA Kelas 10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-800">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Format File</label>
-                        <select id="upload-filetype" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
-                            <option value="pdf">PDF (.pdf)</option>
-                            <option value="docx">Word (.docx)</option>
-                            <option value="pptx">PowerPoint (.pptx)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Ukuran Simulasi (MB)</label>
-                        <input type="number" id="upload-filesize" step="0.1" min="0.2" max="20" value="3.4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200">
-                    </div>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('modal-upload-file')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold">Unggah Sekarang</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal 6: Buat Folder Baru -->
-    <div id="modal-buat-folder" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl fade-in">
-            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
-                <h3 class="font-display font-bold text-base">Buat Folder Baru</h3>
-                <button onclick="closeModal('modal-buat-folder')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form onsubmit="handleCreateFolder(event)" class="p-6 space-y-4 text-sm">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Folder</label>
-                    <input type="text" id="new-folder-name" required placeholder="Contoh: Arsip PPDB 2027-2028" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-800">
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('modal-buat-folder')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-bold">Simpan Folder</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal 7: Search Publik -->
     <div id="modal-search-publik" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-24 p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full p-4 shadow-2xl fade-in">
             <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
                 <i data-lucide="search" class="w-5 h-5 text-navy-800"></i>
-                <input type="text" autofocus placeholder="Cari informasi PPDB, Program Tahfidz, Berita..." class="w-full text-sm focus:outline-none">
-                <button onclick="closeModal('modal-search-publik')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <input type="text" id="public-search-input" oninput="filterPublicShortcuts()" autofocus placeholder="Cari informasi PPDB, Program Tahfidz, Berita..." class="w-full text-sm focus:outline-none">
+                <button onclick="closeModal('modal-search-publik')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div class="pt-3 text-xs text-slate-500 flex flex-wrap gap-2">
+            <div id="public-search-results" class="pt-3 text-xs text-slate-500 flex flex-wrap gap-2">
                 <span>Pencarian Populer:</span>
-                <button onclick="closeModal('modal-search-publik'); openModal('modal-ppdb')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors">PPDB 2027-2028</button>
-                <button onclick="closeModal('modal-search-publik'); showProgramDetail('Program Tahfidz Al-Qur\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad.')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors">Tahfidz Al-Qur'an</button>
+                <button onclick="closeModal('modal-search-publik'); openModal('modal-ppdb')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">PPDB 2027-2028</button>
+                <button onclick="closeModal('modal-search-publik'); showProgramDetail('Program Tahfidz Al-Qur\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad.')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">Tahfidz Al-Qur'an</button>
+                <button onclick="closeModal('modal-search-publik'); window.location.href='#berita-terbaru'" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">Festival Literasi 2026</button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
         const STORAGE_KEY = 'ahis_demo_state_v1';
 
@@ -1087,11 +696,9 @@
             totalFileCount: 1248,
             baseStudentCount: 820,
             usedStorageGB: 24.6,
-            activeView: 'public',
             activeAdminMenu: 'Dashboard'
         };
 
-        const maxStorageGB = 50.0;
         let demoState = loadDemoState();
 
         function loadDemoState() {
@@ -1102,12 +709,9 @@
                 return {
                     ...structuredClone(DEFAULT_STATE),
                     ...parsed,
-                    bankDataFiles: Array.isArray(parsed.bankDataFiles) ? parsed.bankDataFiles : structuredClone(DEFAULT_STATE.bankDataFiles),
-                    folders: Array.isArray(parsed.folders) ? parsed.folders : [],
                     ppdbRegistrations: Array.isArray(parsed.ppdbRegistrations) ? parsed.ppdbRegistrations : []
                 };
             } catch (err) {
-                console.warn('Gagal memuat data lokal, menggunakan default:', err);
                 return structuredClone(DEFAULT_STATE);
             }
         }
@@ -1124,248 +728,34 @@
             localStorage.removeItem(STORAGE_KEY);
             demoState = structuredClone(DEFAULT_STATE);
             saveDemoState();
-            renderAllDemoData();
-            switchView('public');
-            showToast('Seluruh data demo telah direset ke kondisi awal!');
+            updatePublicStudentBadge();
+            showToast('Data demo telah direset ke kondisi awal!');
         }
 
-        function updateDashboardStatsUI() {
-            document.getElementById('kpi-total-files').textContent = demoState.totalFileCount.toLocaleString('id-ID') + ' File';
-            document.getElementById('kpi-folder-count').textContent = demoState.folders.length + ' Folder Baru';
-
-            const totalStudents = demoState.baseStudentCount + demoState.ppdbRegistrations.length;
-            document.getElementById('kpi-total-students').textContent = totalStudents.toLocaleString('id-ID') + ' Siswa';
-            document.getElementById('kpi-ppdb-count').textContent = demoState.ppdbRegistrations.length + ' Pendaftar PPDB Baru';
-
-            const clampedUsed = Math.min(maxStorageGB, Math.max(0, Number(demoState.usedStorageGB) || 24.6));
-            const percent = Math.round((clampedUsed / maxStorageGB) * 100);
-            const freeGB = (maxStorageGB - clampedUsed).toFixed(1).replace('.', ',');
-
-            document.getElementById('storage-used-text').textContent = clampedUsed.toFixed(1).replace('.', ',') + ' GB';
-            document.getElementById('storage-percent-text').textContent = percent + '%';
-            document.getElementById('storage-progress-bar').style.width = percent + '%';
-            document.getElementById('storage-free-text').textContent = freeGB + ' GB';
-
-            const folderBadge = document.getElementById('folder-badge-count');
-            const folderContainer = document.getElementById('folders-list-container');
-            folderBadge.textContent = demoState.folders.length + ' folder';
-            if (demoState.folders.length === 0) {
-                folderContainer.innerHTML = `<p class="text-[11px] text-slate-400">Belum ada folder baru dibuat.</p>`;
-            } else {
-                folderContainer.innerHTML = demoState.folders.map(f => `
-                    <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <span class="font-medium text-slate-700 truncate">📁 ${escapeHtml(f.name)}</span>
-                        <span class="text-[10px] text-slate-400 shrink-0 ml-2">${escapeHtml(f.createdAt)}</span>
-                    </div>
-                `).join('');
-            }
-
-            const ppdbBadge = document.getElementById('ppdb-badge-count');
-            const ppdbContainer = document.getElementById('ppdb-list-container');
-            ppdbBadge.textContent = demoState.ppdbRegistrations.length + ' pendaftar';
-            if (demoState.ppdbRegistrations.length === 0) {
-                ppdbContainer.innerHTML = `<p class="text-[11px] text-slate-400">Belum ada pendaftaran PPDB baru.</p>`;
-            } else {
-                ppdbContainer.innerHTML = demoState.ppdbRegistrations.map(p => `
-                    <div class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <div class="font-semibold text-navy-900 truncate">${escapeHtml(p.namaSiswa)}</div>
-                        <div class="text-[10px] text-slate-500 truncate">${escapeHtml(p.jenjang)} • ${escapeHtml(p.asalSekolah)}</div>
-                    </div>
-                `).join('');
+        function updatePublicStudentBadge() {
+            const total = demoState.baseStudentCount + demoState.ppdbRegistrations.length;
+            const el = document.getElementById('hero-student-count');
+            if (el) {
+                el.textContent = total.toLocaleString('id-ID') + '+';
             }
         }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function renderBankData(filterText = '') {
-            const tbody = document.getElementById('bank-data-tbody');
-            tbody.innerHTML = '';
-
-            const filtered = demoState.bankDataFiles.filter(f => f.name.toLowerCase().includes(filterText.toLowerCase()));
-
-            filtered.forEach((file, index) => {
-                let badgeStyle = '';
-                let badgeLabel = file.type.toUpperCase();
-
-                if (file.type === 'pdf') {
-                    badgeStyle = 'bg-rose-100 text-rose-600 border-rose-200';
-                } else if (file.type === 'pptx') {
-                    badgeStyle = 'bg-orange-100 text-orange-600 border-orange-200';
-                } else {
-                    badgeStyle = 'bg-blue-100 text-blue-600 border-blue-200';
-                }
-
-                const formattedSize = Number(file.sizeMB || 1).toFixed(1).replace('.', ',') + ' MB';
-
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50/90 transition-colors group';
-                tr.innerHTML = `
-                    <td class="py-3 pr-3">
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold border ${badgeStyle} shrink-0 w-10 text-center">
-                                ${badgeLabel}
-                            </span>
-                            <span class="font-medium text-slate-700 group-hover:text-navy-900 truncate max-w-[160px] sm:max-w-[210px]" title="${escapeHtml(file.name)}">
-                                ${escapeHtml(file.name)}
-                            </span>
-                        </div>
-                    </td>
-                    <td class="py-3 text-slate-500 text-xs whitespace-nowrap">${formattedSize}</td>
-                    <td class="py-3 text-slate-500 text-xs whitespace-nowrap">${escapeHtml(file.date)}</td>
-                    <td class="py-3 text-right whitespace-nowrap flex items-center justify-end gap-1">
-                        <button onclick="showToast('Mengunduh file: ${escapeHtml(file.name)}')" title="Unduh File" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-800 hover:bg-blue-50 transition-colors cursor-pointer">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                        </button>
-                        <button onclick="deleteBankFile(${index})" title="Hapus File" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">Tidak ada file yang cocok dengan pencarian.</td></tr>`;
-            }
-
-            lucide.createIcons();
-        }
-
-        function deleteBankFile(index) {
-            const removed = demoState.bankDataFiles[index];
-            if (!removed) return;
-            demoState.bankDataFiles.splice(index, 1);
-            demoState.totalFileCount = Math.max(0, demoState.totalFileCount - 1);
-            demoState.usedStorageGB = Math.max(1.0, demoState.usedStorageGB - ((Number(removed.sizeMB) || 1) / 100));
-            saveDemoState();
-            renderAllDemoData();
-            showToast(`File "${removed.name}" dihapus & tersimpan ke browser.`);
-        }
-
-        function filterBankData() {
-            const query = document.getElementById('bank-data-search').value;
-            renderBankData(query);
-        }
-
-        function handleUploadFile(e) {
-            e.preventDefault();
-            const rawName = document.getElementById('upload-filename').value.trim();
-            const type = document.getElementById('upload-filetype').value;
-            const sizeMB = parseFloat(document.getElementById('upload-filesize').value) || 1.5;
-
-            const finalName = rawName.toLowerCase().endsWith('.' + type) ? rawName : `${rawName}.${type}`;
-
-            demoState.bankDataFiles.unshift({
-                name: finalName,
-                type: type,
-                sizeMB: sizeMB,
-                date: 'Baru saja'
-            });
-
-            demoState.totalFileCount += 1;
-            demoState.usedStorageGB = Math.min(maxStorageGB, demoState.usedStorageGB + (sizeMB / 100));
-
-            saveDemoState();
-            renderAllDemoData();
-            closeModal('modal-upload-file');
-            document.getElementById('upload-filename').value = '';
-            showToast(`Berhasil mengunggah "${finalName}" (tersimpan di browser).`);
-        }
-
-        function handleCreateFolder(e) {
-            e.preventDefault();
-            const input = document.getElementById('new-folder-name');
-            const folderName = input.value.trim();
-            if (!folderName) return;
-
-            demoState.folders.unshift({
-                name: folderName,
-                createdAt: 'Baru saja'
-            });
-
-            saveDemoState();
-            updateDashboardStatsUI();
-            closeModal('modal-buat-folder');
-            input.value = '';
-            showToast(`Folder "${folderName}" berhasil disimpan di browser!`);
-            lucide.createIcons();
-        }
-
-        function renderAllDemoData() {
-            const q = document.getElementById('bank-data-search')?.value || '';
-            renderBankData(q);
-            updateDashboardStatsUI();
-        }
-
-        function switchView(viewName, skipToast = false) {
-            const publicView = document.getElementById('view-public');
-            const adminView = document.getElementById('view-admin');
-            const btnPublic = document.getElementById('btn-switch-public');
-            const btnAdmin = document.getElementById('btn-switch-admin');
-
-            document.getElementById('login-dropdown-menu').classList.add('hidden');
-            document.getElementById('admin-user-menu').classList.add('hidden');
-
-            demoState.activeView = viewName;
-            saveDemoState();
-
-            if (viewName === 'public') {
-                publicView.classList.remove('hidden');
-                adminView.classList.add('hidden');
-
-                btnPublic.className = 'px-3 py-1 rounded-md font-medium transition-all bg-gold-500 text-navy-950 shadow-sm cursor-pointer';
-                btnAdmin.className = 'px-3 py-1 rounded-md font-medium transition-all text-slate-200 hover:text-white cursor-pointer';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                publicView.classList.add('hidden');
-                adminView.classList.remove('hidden');
-
-                btnAdmin.className = 'px-3 py-1 rounded-md font-medium transition-all bg-gold-500 text-navy-950 shadow-sm cursor-pointer';
-                btnPublic.className = 'px-3 py-1 rounded-md font-medium transition-all text-slate-200 hover:text-white cursor-pointer';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                if (!skipToast) {
-                    showToast('Berhasil masuk ke Sistem Administrasi Internal AHIS');
-                }
-            }
-            lucide.createIcons();
-        }
-
-        function selectAdminMenu(btnElement, title) {
-            document.querySelectorAll('.admin-nav-item').forEach(el => {
-                el.className = 'admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-blue-100/80 hover:bg-white/10 hover:text-white font-medium transition-all cursor-pointer';
-            });
-            if (btnElement) {
-                btnElement.className = 'admin-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-500/25 text-white font-semibold border border-blue-400/20 shadow-sm transition-all cursor-pointer';
-            }
-            document.getElementById('admin-page-title').textContent = title;
-            demoState.activeAdminMenu = title;
-            saveDemoState();
-
-            if (window.innerWidth < 1024) {
-                toggleAdminSidebar();
-            }
-        }
-
-        function toggleAdminSidebar() {
-            const sidebar = document.getElementById('admin-sidebar');
-            const backdrop = document.getElementById('admin-sidebar-backdrop');
+        function togglePublicSidebar() {
+            const sidebar = document.getElementById('public-sidebar');
+            const backdrop = document.getElementById('public-sidebar-backdrop');
             sidebar.classList.toggle('-translate-x-full');
             backdrop.classList.toggle('hidden');
         }
 
-        function toggleMobilePublicMenu() {
-            document.getElementById('mobile-public-menu').classList.toggle('hidden');
+        function closePublicSidebar() {
+            const sidebar = document.getElementById('public-sidebar');
+            const backdrop = document.getElementById('public-sidebar-backdrop');
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
         }
 
         function toggleDropdown(id) {
-            const el = document.getElementById(id);
-            el.classList.toggle('hidden');
+            document.getElementById(id).classList.toggle('hidden');
         }
 
         window.addEventListener('click', function(e) {
@@ -1373,12 +763,6 @@
                 const menu = document.getElementById('login-dropdown-menu');
                 if (menu && !menu.classList.contains('hidden')) {
                     menu.classList.add('hidden');
-                }
-            }
-            if (!e.target.closest('#admin-user-menu') && !e.target.closest('button[onclick*="admin-user-menu"]')) {
-                const adminMenu = document.getElementById('admin-user-menu');
-                if (adminMenu && !adminMenu.classList.contains('hidden')) {
-                    adminMenu.classList.add('hidden');
                 }
             }
         });
@@ -1424,11 +808,30 @@
             });
 
             saveDemoState();
-            updateDashboardStatsUI();
+            updatePublicStudentBadge();
             form.reset();
             closeModal('modal-ppdb');
             showToast(`Pendaftaran PPDB atas nama "${namaSiswa}" tersimpan di browser!`);
-            lucide.createIcons();
+        }
+
+        function filterPublicShortcuts() {
+            const q = document.getElementById('public-search-input').value.toLowerCase();
+            const container = document.getElementById('public-search-results');
+            const items = [
+                { label: 'PPDB 2027-2028', action: "closeModal('modal-search-publik'); openModal('modal-ppdb')" },
+                { label: "Program Tahfidz Al-Qur'an", action: "closeModal('modal-search-publik'); showProgramDetail('Program Tahfidz Al-Qur\\'an', 'Target hafalan mutqin minimal 5–15 Juz dengan bimbingan musyrif bersanad.')" },
+                { label: 'Festival Literasi 2026', action: "closeModal('modal-search-publik'); window.location.href='#berita-terbaru'" },
+                { label: 'Profil Sekolah AHIS', action: "closeModal('modal-search-publik'); openModal('modal-profil')" }
+            ].filter(item => item.label.toLowerCase().includes(q));
+
+            if (items.length === 0) {
+                container.innerHTML = `<span class="text-slate-400">Tidak ada pintasan yang cocok untuk "${q}".</span>`;
+                return;
+            }
+
+            container.innerHTML = `<span>Hasil:</span>` + items.map(item => `
+                <button onclick="${item.action}" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-navy-800 hover:text-white transition-colors cursor-pointer">${item.label}</button>
+            `).join('');
         }
 
         function showToast(message) {
@@ -1448,13 +851,7 @@
         }
 
         window.onload = function() {
-            renderAllDemoData();
-            document.getElementById('admin-page-title').textContent = demoState.activeAdminMenu || 'Dashboard';
-            if (demoState.activeView === 'admin') {
-                switchView('admin', true);
-            } else {
-                switchView('public', true);
-            }
+            updatePublicStudentBadge();
             lucide.createIcons();
         };
     </script>
