@@ -293,9 +293,112 @@
                     </div>
                 </section>
 
-                <!-- 2. BAGIAN BAWAH GRAFIK (KARTU RINGKASAN BERKAS SEPERTI SEBELUMNYA) -->
-                <section id="dash-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                    <!-- Diisi otomatis via JS -->
+                <!-- 2. BAGIAN BAWAH GRAFIK: HISTORY UPLOAD TERAKHIR, INFORMASI PENYIMPANAN & RINGKASAN LAINNYA -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- KIRI (7 kolom): 5 HISTORY UPLOAD TERAKHIR -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-navy-800 bg-blue-50 px-2.5 py-1 rounded-md">
+                                        <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                                        <span>Aktivitas Terbaru</span>
+                                    </span>
+                                    <h3 class="font-display font-extrabold text-base sm:text-lg text-navy-900 mt-1.5">
+                                        History Upload Terakhir (5 Berkas)
+                                    </h3>
+                                </div>
+                                <span id="dash-history-count" class="text-xs font-semibold text-slate-500 bg-slate-50 px-3 py-1 rounded-lg border border-slate-100">
+                                    5 Terakhir
+                                </span>
+                            </div>
+
+                            <div id="dash-recent-uploads" class="mt-4 divide-y divide-slate-100">
+                                <!-- Diisi otomatis via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KANAN (5 kolom): INFORMASI PENYIMPANAN & RINGKASAN BERKAS -->
+                    <div class="lg:col-span-5 space-y-6">
+
+                        <!-- INFORMASI PENYIMPANAN -->
+                        <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-slate-100">
+                            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md">
+                                        <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
+                                        <span>Kapasitas & Arsip</span>
+                                    </span>
+                                    <h3 class="font-display font-extrabold text-base sm:text-lg text-navy-900 mt-1.5">
+                                        Informasi Penyimpanan
+                                    </h3>
+                                </div>
+                                <span id="dash-storage-percent" class="font-display font-extrabold text-sm text-navy-900 bg-slate-100 px-3 py-1 rounded-lg">
+                                    0%
+                                </span>
+                            </div>
+
+                            <div class="mt-4 space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between text-xs mb-1.5">
+                                        <span class="font-semibold text-slate-700">Penyimpanan Browser (localStorage)</span>
+                                        <span id="dash-storage-detail" class="font-bold text-navy-900">0 KB / 5.120 KB</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="dash-storage-bar" class="h-full bg-gradient-to-r from-navy-800 to-gold-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
+                                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                                        <div class="text-[10px] font-medium text-slate-500">Berkas TA 25/26</div>
+                                        <div id="dash-total-2526" class="font-display font-extrabold text-sm text-slate-800 mt-0.5">0</div>
+                                    </div>
+                                    <div class="bg-blue-50/70 rounded-xl p-3 border border-blue-100">
+                                        <div class="text-[10px] font-semibold text-navy-800">Berkas TA 26/27</div>
+                                        <div id="dash-total-2627" class="font-display font-extrabold text-sm text-navy-900 mt-0.5">0</div>
+                                    </div>
+                                    <div class="bg-amber-50/70 rounded-xl p-3 border border-amber-100">
+                                        <div class="text-[10px] font-semibold text-amber-800">Folder Dibuat</div>
+                                        <div id="dash-total-folders" class="font-display font-extrabold text-sm text-amber-900 mt-0.5">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INFORMASI PENDUKUNG LAINNYA -->
+                        <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-slate-100">
+                            <h3 class="font-display font-extrabold text-base text-navy-900 pb-3 border-b border-slate-100">
+                                Informasi Lainnya
+                            </h3>
+                            <ul class="mt-3.5 space-y-2.5 text-xs text-slate-600">
+                                <li class="flex items-center justify-between py-1">
+                                    <span class="flex items-center gap-2">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-navy-800 shrink-0"></i>
+                                        <span>Tahun Ajaran Aktif</span>
+                                    </span>
+                                    <span class="font-bold text-slate-800">2026/2027</span>
+                                </li>
+                                <li class="flex items-center justify-between py-1">
+                                    <span class="flex items-center gap-2">
+                                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                        <span>Status Data Lokal</span>
+                                    </span>
+                                    <span class="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Tersimpan Aman</span>
+                                </li>
+                                <li class="flex items-center justify-between py-1">
+                                    <span class="flex items-center gap-2">
+                                        <i data-lucide="clock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                                        <span>Sinkronisasi Terakhir</span>
+                                    </span>
+                                    <span id="dash-last-sync" class="font-semibold text-slate-700">-</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
                 </section>
 
             </main>
@@ -313,7 +416,6 @@
                 href: 'kinerja-kepsek.html',
                 icon: 'clipboard-check',
                 badgeBg: 'bg-blue-50 text-navy-800',
-                pillBg: 'bg-blue-50 text-navy-800',
                 barGrad: 'from-blue-700 to-blue-500',
                 fallback2526: 312,
                 fallback2627: 384,
@@ -326,7 +428,6 @@
                 href: 'administrasi-tu.html',
                 icon: 'file-spreadsheet',
                 badgeBg: 'bg-emerald-50 text-emerald-600',
-                pillBg: 'bg-emerald-50 text-emerald-700',
                 barGrad: 'from-emerald-700 to-emerald-400',
                 fallback2526: 939,
                 fallback2627: 1035,
@@ -339,7 +440,6 @@
                 href: 'kesiswaan.html',
                 icon: 'users',
                 badgeBg: 'bg-amber-50 text-amber-600',
-                pillBg: 'bg-amber-50 text-amber-700',
                 barGrad: 'from-amber-600 to-gold-400',
                 fallback2526: 317,
                 fallback2627: 409,
@@ -352,7 +452,6 @@
                 href: 'kurikulum.html',
                 icon: 'graduation-cap',
                 badgeBg: 'bg-purple-50 text-purple-600',
-                pillBg: 'bg-purple-50 text-purple-700',
                 barGrad: 'from-purple-700 to-purple-400',
                 fallback2526: 268,
                 fallback2627: 324,
@@ -365,7 +464,6 @@
                 href: 'kepegawaian.html',
                 icon: 'briefcase',
                 badgeBg: 'bg-sky-50 text-sky-600',
-                pillBg: 'bg-sky-50 text-sky-700',
                 barGrad: 'from-sky-700 to-sky-400',
                 fallback2526: 184,
                 fallback2627: 216,
@@ -378,7 +476,6 @@
                 href: 'sarpras.html',
                 icon: 'building-2',
                 badgeBg: 'bg-indigo-50 text-indigo-600',
-                pillBg: 'bg-indigo-50 text-indigo-700',
                 barGrad: 'from-indigo-700 to-indigo-400',
                 fallback2526: 225,
                 fallback2627: 274,
@@ -391,12 +488,19 @@
                 href: 'laporan.html',
                 icon: 'bar-chart-3',
                 badgeBg: 'bg-rose-50 text-rose-600',
-                pillBg: 'bg-rose-50 text-rose-700',
                 barGrad: 'from-rose-700 to-rose-400',
                 fallback2526: 114,
                 fallback2627: 147,
                 isPlaceholder: false
             }
+        ];
+
+        const DEFAULT_RECENT_UPLOADS = [
+            { name: 'Program_Kerja_Supervisi_TA_2627.pdf', section: 'Kinerja Kepala Sekolah', time: 'Hari ini • 09.15', size: '1.4 MB' },
+            { name: 'Rekap_Surat_Masuk_Keluar_Des.xlsx', section: 'Administrasi/Tatausaha', time: 'Hari ini • 08.40', size: '860 KB' },
+            { name: 'Data_Inventaris_Lab_Sarpras.xlsx', section: 'Sarpras', time: 'Kemarin • 16.20', size: '1.1 MB' },
+            { name: 'Daftar_Prestasi_Murid_Semester_1.pdf', section: 'Kesiswaan', time: 'Kemarin • 14.05', size: '2.2 MB' },
+            { name: 'Jadwal_Pelajaran_Genap_2026_2027.pdf', section: 'Kurikulum', time: '2 hari lalu • 11.30', size: '940 KB' }
         ];
 
         function escapeHtml(str) {
@@ -411,17 +515,18 @@
             try {
                 const raw = localStorage.getItem(mod.storageKey);
                 if (!raw) {
-                    return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0 };
+                    return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0, uploads: [] };
                 }
                 const parsed = JSON.parse(raw);
                 if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-                    return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0 };
+                    return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0, uploads: [] };
                 }
 
                 let sum2526 = 0;
                 let sum2627 = 0;
                 let sumFolders = 0;
                 let foundEntries = 0;
+                const uploads = [];
 
                 Object.values(parsed).forEach(entry => {
                     if (entry && typeof entry === 'object' && ('files2627' in entry || 'files2526' in entry)) {
@@ -429,23 +534,53 @@
                         if (Number.isFinite(Number(entry.files2526))) sum2526 += Number(entry.files2526);
                         if (Number.isFinite(Number(entry.files2627))) sum2627 += Number(entry.files2627);
                         if (Array.isArray(entry.folders)) sumFolders += entry.folders.length;
+                        if (Array.isArray(entry.recentFiles)) {
+                            entry.recentFiles.forEach(item => {
+                                if (item && typeof item === 'object' && item.name) {
+                                    uploads.push({
+                                        name: String(item.name),
+                                        section: mod.title,
+                                        time: item.time ? String(item.time) : 'Tersimpan',
+                                        size: item.size ? String(item.size) : 'Berkas'
+                                    });
+                                }
+                            });
+                        }
                     }
                 });
 
                 if (foundEntries === 0) {
-                    return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0 };
+                    return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0, uploads: [] };
                 }
 
-                return { files2526: sum2526, files2627: sum2627, folders: sumFolders };
+                return { files2526: sum2526, files2627: sum2627, folders: sumFolders, uploads };
             } catch (err) {
-                return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0 };
+                return { files2526: mod.fallback2526, files2627: mod.fallback2627, folders: 0, uploads: [] };
             }
+        }
+
+        function computeStorageInfo() {
+            const quotaKB = 5120;
+            let totalBytes = 0;
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!k) continue;
+                    const v = localStorage.getItem(k) || '';
+                    totalBytes += (k.length + v.length) * 2;
+                }
+            } catch (e) {
+                totalBytes = 0;
+            }
+            const usedKB = Math.max(12, Math.round(totalBytes / 1024));
+            const pct = Math.min(100, Math.max(1, Math.round((usedKB / quotaKB) * 100)));
+            return { usedKB, quotaKB, pct };
         }
 
         function renderDashboardUI() {
             const chartBarsEl = document.getElementById('dash-chart-bars');
             const chartLabelsEl = document.getElementById('dash-chart-labels');
-            const modulesGridEl = document.getElementById('dash-modules-grid');
+            const uploadsEl = document.getElementById('dash-recent-uploads');
 
             const metricsList = DASH_MODULES.map(mod => ({
                 mod,
@@ -453,13 +588,23 @@
             }));
 
             let maxVal = 10;
+            let total2526 = 0;
+            let total2627 = 0;
+            let totalFolders = 0;
+            const collectedUploads = [];
+
             metricsList.forEach(({ data }) => {
                 maxVal = Math.max(maxVal, data.files2526, data.files2627);
+                total2526 += data.files2526;
+                total2627 += data.files2627;
+                totalFolders += data.folders;
+                if (Array.isArray(data.uploads) && data.uploads.length > 0) {
+                    collectedUploads.push(...data.uploads);
+                }
             });
 
             chartBarsEl.innerHTML = '';
             chartLabelsEl.innerHTML = '';
-            modulesGridEl.innerHTML = '';
 
             metricsList.forEach(({ mod, data }) => {
                 const h25 = Math.max(18, Math.round((data.files2526 / maxVal) * 155));
@@ -483,43 +628,48 @@
                 chartLabelsEl.innerHTML += `
                     <div class="text-[10px] font-bold text-slate-700 leading-tight truncate" title="${escapeHtml(mod.title)}">${escapeHtml(mod.title)}</div>
                 `;
-
-                const clickAttr = mod.isPlaceholder
-                    ? `onclick="return handlePlaceholderRoute(event, '${escapeHtml(mod.title)}', '${escapeHtml(mod.href)}')"`
-                    : '';
-
-                modulesGridEl.innerHTML += `
-                    <a href="${escapeHtml(mod.href)}" ${clickAttr} class="group bg-white rounded-2xl p-5 sm:p-6 shadow-soft hover:shadow-card border border-slate-200/80 hover:border-navy-800 transition-all text-left flex flex-col justify-between cursor-pointer">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="w-11 h-11 rounded-xl ${mod.badgeBg} group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
-                                <i data-lucide="${mod.icon}" class="w-5 h-5"></i>
-                            </div>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-navy-800 transition-colors"></i>
-                        </div>
-
-                        <div class="mt-4">
-                            <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-800 group-hover:text-navy-900 leading-snug">
-                                ${escapeHtml(mod.title)}
-                            </h3>
-                        </div>
-
-                        <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span class="inline-flex items-center gap-1.5 font-bold ${mod.pillBg} px-2.5 py-1 rounded-lg">
-                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                                <span>${data.files2627.toLocaleString('id-ID')} File</span>
-                            </span>
-                            <span class="text-slate-500 font-medium">${data.folders} Folder</span>
-                        </div>
-                    </a>
-                `;
             });
+
+            // 5 History Upload Terakhir
+            const latestFive = (collectedUploads.length > 0 ? collectedUploads : DEFAULT_RECENT_UPLOADS).slice(0, 5);
+            uploadsEl.innerHTML = latestFive.map((item, idx) => `
+                <div class="py-3 ${idx === 0 ? 'pt-1' : ''} flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-navy-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(item.name)}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.section)} • ${escapeHtml(item.time)}</div>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md shrink-0">
+                        ${escapeHtml(item.size)}
+                    </span>
+                </div>
+            `).join('');
+
+            // Informasi Penyimpanan
+            const storage = computeStorageInfo();
+            document.getElementById('dash-storage-percent').textContent = `${storage.pct}%`;
+            document.getElementById('dash-storage-detail').textContent = `${storage.usedKB.toLocaleString('id-ID')} KB / ${storage.quotaKB.toLocaleString('id-ID')} KB`;
+            document.getElementById('dash-storage-bar').style.width = `${storage.pct}%`;
+
+            document.getElementById('dash-total-2526').textContent = total2526.toLocaleString('id-ID');
+            document.getElementById('dash-total-2627').textContent = total2627.toLocaleString('id-ID');
+            document.getElementById('dash-total-folders').textContent = totalFolders.toLocaleString('id-ID');
+
+            const now = new Date();
+            const jam = String(now.getHours()).padStart(2, '0');
+            const menit = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('dash-last-sync').textContent = `${jam}:${menit} WIB`;
 
             lucide.createIcons();
         }
 
         function refreshDashboardSync() {
             renderDashboardUI();
-            showToast('Ringkasan Dashboard disinkronkan dengan data berkas!');
+            showToast('Ringkasan Dashboard dan history upload disinkronkan!');
         }
 
         function handlePlaceholderRoute(event, menuName, fileName) {
